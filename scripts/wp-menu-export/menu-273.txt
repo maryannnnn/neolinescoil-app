@@ -1,0 +1,12 @@
+# Menu 273 — Company (10 items)
+
+- [1] id=4663 parent=0 type=post_type obj=page:4625 title='About' url='' slug=/about-2 page_title=About guid=https://neolines.co.il/?page_id=4625
+- [2] id=4646 parent=0 type=post_type obj=page:4401 title='Story' url='' slug=/story page_title=Story guid=https://neolines.co.il/?page_id=4401
+- [3] id=4645 parent=0 type=post_type obj=page:4402 title='Values' url='' slug=/values page_title=Values guid=https://neolines.co.il/?page_id=4402
+- [4] id=4649 parent=0 type=post_type obj=page:2599 title='Clients' url='' slug=/company-clients page_title=Clients guid=http://localhost/visapro/?page_id=2599
+- [5] id=4654 parent=0 type=post_type obj=page:4652 title='Testimonials' url='' slug=/testimonials page_title=Testimonials guid=https://neolines.co.il/?page_id=4652
+- [6] id=4644 parent=0 type=post_type obj=page:4433 title='Awards' url='' slug=/awards page_title=Awards guid=https://neolines.co.il/?page_id=4433
+- [7] id=4651 parent=0 type=post_type obj=page:1213 title='Team' url='' slug=/company-team page_title=Team guid=http://localhost/it-tech/?page_id=1213
+- [8] id=4647 parent=0 type=post_type obj=page:4397 title='Careers' url='' slug=/careers page_title=Careers guid=https://neolines.co.il/?page_id=4397
+- [9] id=4648 parent=0 type=post_type obj=page:4100 title='Media' url='' slug=/media page_title=Media guid=https://neolines.co.il/?page_id=4100
+- [10] id=4650 parent=0 type=post_type obj=page:1719 title='Contact' url='' slug=/contact-us page_title=Contact guid=http://localhost/it-tech/?page_id=1719

@@ -1,0 +1,37 @@
+פתרונות	#
+עיצוב ופיתוח אתרים	/he/services/web-design-development/he-web-design-and-development/
+שירותי שיווק מסחר אלקטרוני	/he/services/ecommerce-marketing/he-ecommerce-marketing-servises/
+שירותי שיווק תוכן	/he/services/content-marketing/he-content-marketing-services/
+שירותי ניהול PPC	/he/services/pay-per-click-marketing-ppc/he-ppc-management-services/
+שירותי אנליטיקה	/he/services/analytics-services/he-analytics-services/
+שירותי SEO	/he/services/search-engine-optimization-seo/he-seo-services/
+פיתוח אסטרטגיות SEO	/he/services/search-engine-optimization-seo/seo-strategy-development/
+SEO טכני	/he/services/search-engine-optimization-seo/he-technical-seo/
+On-Page SEO	/he/services/search-engine-optimization-seo/he-on-page-seo/
+Off-Page SEO	/he/services/search-engine-optimization-seo/he-off-page-seo/
+SEO מקומי	/he/services/search-engine-optimization-seo/he-local-seo/
+ניהול מדיה חברתית	/he/services/social-media-marketing/he-social-media-marketing/
+שירותים ארגוניים	/he/services/enterprise-services-he/
+פתרונות מקיפים	/he/services/enterprise-services/comprehensive-solutions-he-seo/
+סיפורי הצלחה	
+Case Studies	/case-studies/
+חברה	
+Pricing Guide	
+Testimonials	/company/testimonials/
+פרסים	/he/company/awards-he/
+תעודות	/he/company/certificates-he/
+קריירה	/he/company/careers-he/
+על החברה	/he/company/he-about/
+ערכים	/he/company/he-values/
+סיפור החברה	/he/company/he-story/
+לקוחות	/he/company/he-clients/
+צוות	/he/company/he-team/
+מדיה	
+FAQ	/he/category/media-he/faq-he/
+חֲדָשׁוֹת	/he/category/media-he/%d7%97%d6%b2%d7%93%d6%b8%d7%a9%d7%81%d7%95%d6%b9%d7%aa/
+Media	/he/category/media-he/
+SEO	/he/category/media-he/seo-he/
+צור קשר	/he/company/contact-he/
+	/
+	/he/neolines-main-hebru-page/
+	/ru/neolines-main-russian-page/

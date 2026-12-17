@@ -1,0 +1,20 @@
+# Neolines
+
+> Neolines is an AI Visibility practice. It helps a business be named and understood in the answers of ChatGPT, Gemini, Perplexity, and Google AI Overviews. Languages are Hebrew, English, and Russian. Each language is its own page.
+
+Site: https://neolines.co.il
+
+## Start here
+- https://neolines.co.il/
+- https://neolines.co.il/ru/
+- https://neolines.co.il/he/
+- https://neolines.co.il/ai-visibility/
+- https://neolines.co.il/ai-visibility/answer-engine-optimization/
+- https://neolines.co.il/ai-visibility/generative-engine-optimization/
+- https://neolines.co.il/ai-visibility/ai-search-optimization/
+- https://neolines.co.il/ai-visibility/research-and-strategy/
+- https://neolines.co.il/case-studies/
+- https://neolines.co.il/company/contact/
+
+## Notes
+Case studies and articles keep the original public paths from the previous site. Russian pages use the /ru prefix. Hebrew pages use the /he prefix. English pages have no prefix.

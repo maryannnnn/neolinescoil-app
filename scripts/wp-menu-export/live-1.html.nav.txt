@@ -1,0 +1,12 @@
+	https://neolines.co.il/
+Services	
+SEO Services	https://neolines.co.il/services/search-engine-optimization-seo/seo-services/
+Seo Strategy Development	https://neolines.co.il/services/search-engine-optimization-seo/seo-strategy-development/
+Technical SEO	https://neolines.co.il/services/search-engine-optimization-seo/technical-seo/
+On-Page SEO	https://neolines.co.il/services/search-engine-optimization-seo/on-page-seo/
+Off-Page SEO	https://neolines.co.il/services/search-engine-optimization-seo/off-page-seo/
+Local SEO	https://neolines.co.il/services/search-engine-optimization-seo/local-seo/
+Link Building	https://neolines.co.il/services/search-engine-optimization-seo/link-building/
+WordPress SEO	https://neolines.co.il/services/search-engine-optimization-seo/wordpress-seo/
+Enterprise SEO	https://neolines.co.il/services/search-engine-optimization-seo/enterprise-seo/
+SEO Consulting	https://neolines.co.il/services/search-engine-optimization-seo/seo-consulting/

@@ -1,0 +1,33 @@
+Услуги	
+SEO-услуги	/ru/services/search-engine-optimization-seo/ru-seo-services/
+Аналитические услуги	/ru/services/analytics-services/ru-analytics-services/
+Услуги управления PPC	/ru/services/pay-per-click-marketing-ppc/ru-ppc-management-services/
+Услуги контент-маркетинга	/ru/services/content-marketing/ru-content-marketing-services/
+Веб-дизайн и разработка	/ru/services/web-design-development/ru-web-design-and-development/
+Маркетинговые услуги в электронной коммерции	/ru/services/ecommerce-marketing/ru-ecommerce-marketing-servises/
+Управление социальными сетями	/ru/services/social-media-marketing/ru-social-media-marketing/
+Корпоративные услуги	/ru/services/enterprise-services-ru/
+Комплексные решения	/ru/services/enterprise-services/comprehensive-solutions-ru-seo/
+Кейсы	
+Case Studies	/case-studies/
+Компания	
+О компании	/ru/company/ru-about/
+Ценности	/ru/company/ru-values/
+История	/ru/company/ru-story/
+Клиенты	/ru/company/ru-clients/
+Команда	/ru/company/ru-team/
+Testimonials	/company/testimonials/
+Награды	/ru/company/ru-awards/
+Сертификаты	/ru/company/ru-certificates/
+Карьера	/ru/company/ru-careers/
+Pricing Guide	
+Медиа	
+Media	/ru/category/media-ru/
+SEO	/ru/category/media-ru/seo-ru/
+Разработка сайтов	/ru/category/media-ru/razrabotka-sajtov-ru/
+Новости	/ru/category/media-ru/novosti/
+FAQ	/ru/category/media-ru/faq-ru/
+Контакты	/ru/company/contact-ru/
+	/
+	/he/neolines-main-hebru-page/
+	/ru/neolines-main-russian-page/

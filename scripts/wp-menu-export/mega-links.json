@@ -1,0 +1,873 @@
+{
+  "en": [
+    {
+      "label": "Services",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "SEO Services",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/seo-services/",
+      "path": "/services/search-engine-optimization-seo/seo-services/"
+    },
+    {
+      "label": "Seo Strategy Development",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/seo-strategy-development/",
+      "path": "/services/search-engine-optimization-seo/seo-strategy-development/"
+    },
+    {
+      "label": "Technical SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/technical-seo/",
+      "path": "/services/search-engine-optimization-seo/technical-seo/"
+    },
+    {
+      "label": "On-Page SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/on-page-seo/",
+      "path": "/services/search-engine-optimization-seo/on-page-seo/"
+    },
+    {
+      "label": "Off-Page SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/off-page-seo/",
+      "path": "/services/search-engine-optimization-seo/off-page-seo/"
+    },
+    {
+      "label": "Local SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/local-seo/",
+      "path": "/services/search-engine-optimization-seo/local-seo/"
+    },
+    {
+      "label": "Link Building",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/link-building/",
+      "path": "/services/search-engine-optimization-seo/link-building/"
+    },
+    {
+      "label": "WordPress SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/wordpress-seo/",
+      "path": "/services/search-engine-optimization-seo/wordpress-seo/"
+    },
+    {
+      "label": "Enterprise SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/enterprise-seo/",
+      "path": "/services/search-engine-optimization-seo/enterprise-seo/"
+    },
+    {
+      "label": "SEO Consulting",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/seo-consulting/",
+      "path": "/services/search-engine-optimization-seo/seo-consulting/"
+    },
+    {
+      "label": "Analytics Services",
+      "href": "https://neolines.co.il/services/analytics-services/analytics-services/",
+      "path": "/services/analytics-services/analytics-services/"
+    },
+    {
+      "label": "Keyword Research",
+      "href": "https://neolines.co.il/services/analytics-services/keyword-research/",
+      "path": "/services/analytics-services/keyword-research/"
+    },
+    {
+      "label": "Semantic Core Creation",
+      "href": "https://neolines.co.il/services/analytics-services/semantic-core-creation/",
+      "path": "/services/analytics-services/semantic-core-creation/"
+    },
+    {
+      "label": "Keyword Mapping",
+      "href": "https://neolines.co.il/services/analytics-services/keyword-mapping/",
+      "path": "/services/analytics-services/keyword-mapping/"
+    },
+    {
+      "label": "Competitor Analysis",
+      "href": "https://neolines.co.il/services/analytics-services/competitor-analysis/",
+      "path": "/services/analytics-services/competitor-analysis/"
+    },
+    {
+      "label": "SEO Audits",
+      "href": "https://neolines.co.il/services/analytics-services/seo-audit/",
+      "path": "/services/analytics-services/seo-audit/"
+    },
+    {
+      "label": "Conversion Rate Optimization",
+      "href": "https://neolines.co.il/services/analytics-services/conversion-rate-optimization/",
+      "path": "/services/analytics-services/conversion-rate-optimization/"
+    },
+    {
+      "label": "PPC Management Services",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/ppc-management-services/",
+      "path": "/services/pay-per-click-marketing-ppc/ppc-management-services/"
+    },
+    {
+      "label": "Ads Strategy Development",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/ads-strategy-development/",
+      "path": "/services/pay-per-click-marketing-ppc/ads-strategy-development/"
+    },
+    {
+      "label": "Google Ads",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/google-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/google-ads/"
+    },
+    {
+      "label": "Bing Ads:",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/bing-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/bing-ads/"
+    },
+    {
+      "label": "Facebook Ads",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/facebook-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/facebook-ads/"
+    },
+    {
+      "label": "Instagram Ads",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/instagram-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/instagram-ads/"
+    },
+    {
+      "label": "LinkedIn Ads",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/linkedin-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/linkedin-ads/"
+    },
+    {
+      "label": "YouTube Ads",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/youtube-ads/",
+      "path": "/services/pay-per-click-marketing-ppc/youtube-ads/"
+    },
+    {
+      "label": "Amazon PPC",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/amazon-ppc/",
+      "path": "/services/pay-per-click-marketing-ppc/amazon-ppc/"
+    },
+    {
+      "label": "Enterprise PPC",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/enterprise-ppc/",
+      "path": "/services/pay-per-click-marketing-ppc/enterprise-ppc/"
+    },
+    {
+      "label": "Google Merchant Center",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/google-merchant-center/",
+      "path": "/services/pay-per-click-marketing-ppc/google-merchant-center/"
+    },
+    {
+      "label": "Content Marketing Services",
+      "href": "https://neolines.co.il/services/content-marketing/content-marketing-services/",
+      "path": "/services/content-marketing/content-marketing-services/"
+    },
+    {
+      "label": "Content Strategy Development",
+      "href": "https://neolines.co.il/services/content-marketing/content-strategy-development/",
+      "path": "/services/content-marketing/content-strategy-development/"
+    },
+    {
+      "label": "SEO Content Writing",
+      "href": "https://neolines.co.il/services/content-marketing/seo-content-writing/",
+      "path": "/services/content-marketing/seo-content-writing/"
+    },
+    {
+      "label": "Blog Management",
+      "href": "https://neolines.co.il/services/content-marketing/blog-management/",
+      "path": "/services/content-marketing/blog-management/"
+    },
+    {
+      "label": "Email Marketing",
+      "href": "https://neolines.co.il/services/content-marketing/email-marketing/",
+      "path": "/services/content-marketing/email-marketing/"
+    },
+    {
+      "label": "Branding Services",
+      "href": "https://neolines.co.il/services/content-marketing/branding-services/",
+      "path": "/services/content-marketing/branding-services/"
+    },
+    {
+      "label": "Web Design and Development",
+      "href": "https://neolines.co.il/services/web-design-development/web-design-and-development/",
+      "path": "/services/web-design-development/web-design-and-development/"
+    },
+    {
+      "label": "Web Design",
+      "href": "https://neolines.co.il/services/web-design-development/web-design/",
+      "path": "/services/web-design-development/web-design/"
+    },
+    {
+      "label": "Web Development",
+      "href": "https://neolines.co.il/services/web-design-development/web-development/",
+      "path": "/services/web-design-development/web-development/"
+    },
+    {
+      "label": "Mobile App Development",
+      "href": "https://neolines.co.il/services/web-design-development/mobile-app-development/",
+      "path": "/services/web-design-development/mobile-app-development/"
+    },
+    {
+      "label": "eCommerce Development",
+      "href": "https://neolines.co.il/services/web-design-development/ecommerce-development/",
+      "path": "/services/web-design-development/ecommerce-development/"
+    },
+    {
+      "label": "Website Maintenance",
+      "href": "https://neolines.co.il/services/web-design-development/website-maintenance/",
+      "path": "/services/web-design-development/website-maintenance/"
+    },
+    {
+      "label": "eCommerce Marketing Servises",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-marketing-servises/",
+      "path": "/services/ecommerce-marketing/ecommerce-marketing-servises/"
+    },
+    {
+      "label": "eCommerce Marketing Plan",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-marketing-plan/",
+      "path": "/services/ecommerce-marketing/ecommerce-marketing-plan/"
+    },
+    {
+      "label": "eCommerce SEO",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-seo/",
+      "path": "/services/ecommerce-marketing/ecommerce-seo/"
+    },
+    {
+      "label": "eCommerce PPC",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-ppc/",
+      "path": "/services/ecommerce-marketing/ecommerce-ppc/"
+    },
+    {
+      "label": "eCommerce Social Media Ads",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-social-media-ads/",
+      "path": "/services/ecommerce-marketing/ecommerce-social-media-ads/"
+    },
+    {
+      "label": "Marketplaces for Business",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/marketplaces-business/",
+      "path": "/services/ecommerce-marketing/marketplaces-business/"
+    },
+    {
+      "label": "eCommerce WooCommerce",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/ecommerce-woocommerce/",
+      "path": "/services/ecommerce-marketing/ecommerce-woocommerce/"
+    },
+    {
+      "label": "Shopify SEO",
+      "href": "https://neolines.co.il/services/ecommerce-marketing/shopify-seo/",
+      "path": "/services/ecommerce-marketing/shopify-seo/"
+    },
+    {
+      "label": "Social Media Management",
+      "href": "https://neolines.co.il/services/social-media-marketing/social-media-marketing/",
+      "path": "/services/social-media-marketing/social-media-marketing/"
+    },
+    {
+      "label": "Social Media Strategy Development",
+      "href": "https://neolines.co.il/services/social-media-marketing/social-media-strategy/",
+      "path": "/services/social-media-marketing/social-media-strategy/"
+    },
+    {
+      "label": "Social Media Advertising",
+      "href": "https://neolines.co.il/services/social-media-marketing/social-media-advertising/",
+      "path": "/services/social-media-marketing/social-media-advertising/"
+    },
+    {
+      "label": "Social Media Content Writing",
+      "href": "https://neolines.co.il/services/social-media-marketing/social-media-content-writing/",
+      "path": "/services/social-media-marketing/social-media-content-writing/"
+    },
+    {
+      "label": "Enterprise Social Media",
+      "href": "https://neolines.co.il/services/enterprise-services/enterprise-social-media/",
+      "path": "/services/enterprise-services/enterprise-social-media/"
+    },
+    {
+      "label": "Enterprise Services",
+      "href": "https://neolines.co.il/services/enterprise-services/",
+      "path": "/services/enterprise-services/"
+    },
+    {
+      "label": "Comprehensive Solutions",
+      "href": "https://neolines.co.il/services/enterprise-services/comprehensive-solutions-seo/",
+      "path": "/services/enterprise-services/comprehensive-solutions-seo/"
+    },
+    {
+      "label": "Enterprise SEO",
+      "href": "https://neolines.co.il/services/search-engine-optimization-seo/enterprise-seo/",
+      "path": "/services/search-engine-optimization-seo/enterprise-seo/"
+    },
+    {
+      "label": "Enterprise PPC",
+      "href": "https://neolines.co.il/services/pay-per-click-marketing-ppc/enterprise-ppc/",
+      "path": "/services/pay-per-click-marketing-ppc/enterprise-ppc/"
+    },
+    {
+      "label": "Enterprise Social Media",
+      "href": "https://neolines.co.il/services/enterprise-services/enterprise-social-media/",
+      "path": "/services/enterprise-services/enterprise-social-media/"
+    },
+    {
+      "label": "Case Studies",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Case Studies",
+      "href": "https://neolines.co.il/case-studies/",
+      "path": "/case-studies/"
+    },
+    {
+      "label": "Analytics Services",
+      "href": "https://neolines.co.il/category/case-studies/digital-services/analytics-services/",
+      "path": "/category/case-studies/digital-services/analytics-services/"
+    },
+    {
+      "label": "Organic SEO",
+      "href": "https://neolines.co.il/category/case-studies/digital-services/organic-seo/",
+      "path": "/category/case-studies/digital-services/organic-seo/"
+    },
+    {
+      "label": "PPC Marketing",
+      "href": "https://neolines.co.il/category/case-studies/digital-services/ppc-marketing/",
+      "path": "/category/case-studies/digital-services/ppc-marketing/"
+    },
+    {
+      "label": "Social Media",
+      "href": "https://neolines.co.il/category/case-studies/digital-services/social-media/",
+      "path": "/category/case-studies/digital-services/social-media/"
+    },
+    {
+      "label": "Web Design and Development",
+      "href": "https://neolines.co.il/category/case-studies/digital-services/web-design-and-development/",
+      "path": "/category/case-studies/digital-services/web-design-and-development/"
+    },
+    {
+      "label": "About us",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "About",
+      "href": "https://neolines.co.il/company/about/",
+      "path": "/company/about/"
+    },
+    {
+      "label": "Values",
+      "href": "https://neolines.co.il/company/values/",
+      "path": "/company/values/"
+    },
+    {
+      "label": "Story",
+      "href": "https://neolines.co.il/company/story/",
+      "path": "/company/story/"
+    },
+    {
+      "label": "Clients",
+      "href": "https://neolines.co.il/company/clients/",
+      "path": "/company/clients/"
+    },
+    {
+      "label": "Team",
+      "href": "https://neolines.co.il/company/team/",
+      "path": "/company/team/"
+    },
+    {
+      "label": "Testimonials",
+      "href": "https://neolines.co.il/company/testimonials/",
+      "path": "/company/testimonials/"
+    },
+    {
+      "label": "Awards",
+      "href": "https://neolines.co.il/company/awards/",
+      "path": "/company/awards/"
+    },
+    {
+      "label": "Certificates",
+      "href": "https://neolines.co.il/company/certificates/",
+      "path": "/company/certificates/"
+    },
+    {
+      "label": "Careers",
+      "href": "https://neolines.co.il/company/careers/",
+      "path": "/company/careers/"
+    },
+    {
+      "label": "Pricing Guide",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "SEO Pricing",
+      "href": "https://neolines.co.il/pricing-guide/seo-pricing/",
+      "path": "/pricing-guide/seo-pricing/"
+    },
+    {
+      "label": "PPC Pricing",
+      "href": "https://neolines.co.il/pricing-guide/ppc-pricing/",
+      "path": "/pricing-guide/ppc-pricing/"
+    },
+    {
+      "label": "Content Marketing Pricing",
+      "href": "https://neolines.co.il/pricing-guide/content-marketing-pricing/",
+      "path": "/pricing-guide/content-marketing-pricing/"
+    },
+    {
+      "label": "Web Dev Pricing",
+      "href": "https://neolines.co.il/pricing-guide/web-dev-pricing/",
+      "path": "/pricing-guide/web-dev-pricing/"
+    },
+    {
+      "label": "eCommerce Marketing Pricing",
+      "href": "https://neolines.co.il/pricing-guide/ecommerce-marketing-pricing/",
+      "path": "/pricing-guide/ecommerce-marketing-pricing/"
+    },
+    {
+      "label": "Social Marketing Pricing",
+      "href": "https://neolines.co.il/pricing-guide/social-marketing-pricing/",
+      "path": "/pricing-guide/social-marketing-pricing/"
+    },
+    {
+      "label": "Media",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Media",
+      "href": "https://neolines.co.il/media/",
+      "path": "/media/"
+    },
+    {
+      "label": "News",
+      "href": "https://neolines.co.il/category/media/news/",
+      "path": "/category/media/news/"
+    },
+    {
+      "label": "Press releases",
+      "href": "https://neolines.co.il/category/media/news/press-releases/",
+      "path": "/category/media/news/press-releases/"
+    },
+    {
+      "label": "Company news",
+      "href": "https://neolines.co.il/category/media/news/company-news/",
+      "path": "/category/media/news/company-news/"
+    },
+    {
+      "label": "Technological updates",
+      "href": "https://neolines.co.il/category/media/news/technological-updates/",
+      "path": "/category/media/news/technological-updates/"
+    },
+    {
+      "label": "Analytics",
+      "href": "https://neolines.co.il/category/media/analytics-en-media/",
+      "path": "/category/media/analytics-en-media/"
+    },
+    {
+      "label": "Research and Analytics",
+      "href": "https://neolines.co.il/category/media/analytics-en-media/research-and-analytics/",
+      "path": "/category/media/analytics-en-media/research-and-analytics/"
+    },
+    {
+      "label": "Trends",
+      "href": "https://neolines.co.il/category/media/analytics-en-media/trends/",
+      "path": "/category/media/analytics-en-media/trends/"
+    },
+    {
+      "label": "SEO and Marketing Reports",
+      "href": "https://neolines.co.il/category/media/analytics-en-media/seo-and-marketing-reports/",
+      "path": "/category/media/analytics-en-media/seo-and-marketing-reports/"
+    },
+    {
+      "label": "Experts",
+      "href": "https://neolines.co.il/category/media/experts/",
+      "path": "/category/media/experts/"
+    },
+    {
+      "label": "Articles by authors",
+      "href": "https://neolines.co.il/category/media/experts/articles-by-authors/",
+      "path": "/category/media/experts/articles-by-authors/"
+    },
+    {
+      "label": "FAQ",
+      "href": "https://neolines.co.il/category/media/experts/faq-en/",
+      "path": "/category/media/experts/faq-en/"
+    },
+    {
+      "label": "Cases",
+      "href": "https://neolines.co.il/category/media/cases/",
+      "path": "/category/media/cases/"
+    },
+    {
+      "label": "Customer Success Stories",
+      "href": "https://neolines.co.il/category/media/cases/customer-success-stories/",
+      "path": "/category/media/cases/customer-success-stories/"
+    },
+    {
+      "label": "Cases from the world: trends and innovations",
+      "href": "https://neolines.co.il/category/media/cases/cases-from-the-world-trends-and-innovations/",
+      "path": "/category/media/cases/cases-from-the-world-trends-and-innovations/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact-us",
+      "path": "/contact-us/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/",
+      "path": "/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/he/neolines-main-hebru-page/",
+      "path": "/he/neolines-main-hebru-page/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/ru/neolines-main-russian-page/",
+      "path": "/ru/neolines-main-russian-page/"
+    }
+  ],
+  "ru": [
+    {
+      "label": "Услуги",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "SEO-услуги",
+      "href": "https://neolines.co.il/ru/services/search-engine-optimization-seo/ru-seo-services/",
+      "path": "/ru/services/search-engine-optimization-seo/ru-seo-services/"
+    },
+    {
+      "label": "Аналитические услуги",
+      "href": "https://neolines.co.il/ru/services/analytics-services/ru-analytics-services/",
+      "path": "/ru/services/analytics-services/ru-analytics-services/"
+    },
+    {
+      "label": "Услуги управления PPC",
+      "href": "https://neolines.co.il/ru/services/pay-per-click-marketing-ppc/ru-ppc-management-services/",
+      "path": "/ru/services/pay-per-click-marketing-ppc/ru-ppc-management-services/"
+    },
+    {
+      "label": "Услуги контент-маркетинга",
+      "href": "https://neolines.co.il/ru/services/content-marketing/ru-content-marketing-services/",
+      "path": "/ru/services/content-marketing/ru-content-marketing-services/"
+    },
+    {
+      "label": "Веб-дизайн и разработка",
+      "href": "https://neolines.co.il/ru/services/web-design-development/ru-web-design-and-development/",
+      "path": "/ru/services/web-design-development/ru-web-design-and-development/"
+    },
+    {
+      "label": "Маркетинговые услуги в электронной коммерции",
+      "href": "https://neolines.co.il/ru/services/ecommerce-marketing/ru-ecommerce-marketing-servises/",
+      "path": "/ru/services/ecommerce-marketing/ru-ecommerce-marketing-servises/"
+    },
+    {
+      "label": "Управление социальными сетями",
+      "href": "https://neolines.co.il/ru/services/social-media-marketing/ru-social-media-marketing/",
+      "path": "/ru/services/social-media-marketing/ru-social-media-marketing/"
+    },
+    {
+      "label": "Корпоративные услуги",
+      "href": "https://neolines.co.il/ru/services/enterprise-services-ru/",
+      "path": "/ru/services/enterprise-services-ru/"
+    },
+    {
+      "label": "Комплексные решения",
+      "href": "https://neolines.co.il/ru/services/enterprise-services/comprehensive-solutions-ru-seo/",
+      "path": "/ru/services/enterprise-services/comprehensive-solutions-ru-seo/"
+    },
+    {
+      "label": "Кейсы",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Case Studies",
+      "href": "https://neolines.co.il/case-studies/",
+      "path": "/case-studies/"
+    },
+    {
+      "label": "Компания",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "О компании",
+      "href": "https://neolines.co.il/ru/company/ru-about/",
+      "path": "/ru/company/ru-about/"
+    },
+    {
+      "label": "Ценности",
+      "href": "https://neolines.co.il/ru/company/ru-values/",
+      "path": "/ru/company/ru-values/"
+    },
+    {
+      "label": "История",
+      "href": "https://neolines.co.il/ru/company/ru-story/",
+      "path": "/ru/company/ru-story/"
+    },
+    {
+      "label": "Клиенты",
+      "href": "https://neolines.co.il/ru/company/ru-clients/",
+      "path": "/ru/company/ru-clients/"
+    },
+    {
+      "label": "Команда",
+      "href": "https://neolines.co.il/ru/company/ru-team/",
+      "path": "/ru/company/ru-team/"
+    },
+    {
+      "label": "Testimonials",
+      "href": "https://neolines.co.il/company/testimonials/",
+      "path": "/company/testimonials/"
+    },
+    {
+      "label": "Награды",
+      "href": "https://neolines.co.il/ru/company/ru-awards/",
+      "path": "/ru/company/ru-awards/"
+    },
+    {
+      "label": "Сертификаты",
+      "href": "https://neolines.co.il/ru/company/ru-certificates/",
+      "path": "/ru/company/ru-certificates/"
+    },
+    {
+      "label": "Карьера",
+      "href": "https://neolines.co.il/ru/company/ru-careers/",
+      "path": "/ru/company/ru-careers/"
+    },
+    {
+      "label": "Pricing Guide",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Медиа",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Media",
+      "href": "https://neolines.co.il/ru/category/media-ru/",
+      "path": "/ru/category/media-ru/"
+    },
+    {
+      "label": "SEO",
+      "href": "https://neolines.co.il/ru/category/media-ru/seo-ru/",
+      "path": "/ru/category/media-ru/seo-ru/"
+    },
+    {
+      "label": "Разработка сайтов",
+      "href": "https://neolines.co.il/ru/category/media-ru/razrabotka-sajtov-ru/",
+      "path": "/ru/category/media-ru/razrabotka-sajtov-ru/"
+    },
+    {
+      "label": "Новости",
+      "href": "https://neolines.co.il/ru/category/media-ru/novosti/",
+      "path": "/ru/category/media-ru/novosti/"
+    },
+    {
+      "label": "FAQ",
+      "href": "https://neolines.co.il/ru/category/media-ru/faq-ru/",
+      "path": "/ru/category/media-ru/faq-ru/"
+    },
+    {
+      "label": "Контакты",
+      "href": "https://neolines.co.il/ru/company/contact-ru/",
+      "path": "/ru/company/contact-ru/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/",
+      "path": "/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/he/neolines-main-hebru-page/",
+      "path": "/he/neolines-main-hebru-page/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/ru/neolines-main-russian-page/",
+      "path": "/ru/neolines-main-russian-page/"
+    }
+  ],
+  "he": [
+    {
+      "label": "פתרונות",
+      "href": "#",
+      "path": ""
+    },
+    {
+      "label": "עיצוב ופיתוח אתרים",
+      "href": "https://neolines.co.il/he/services/web-design-development/he-web-design-and-development/",
+      "path": "/he/services/web-design-development/he-web-design-and-development/"
+    },
+    {
+      "label": "שירותי שיווק מסחר אלקטרוני",
+      "href": "https://neolines.co.il/he/services/ecommerce-marketing/he-ecommerce-marketing-servises/",
+      "path": "/he/services/ecommerce-marketing/he-ecommerce-marketing-servises/"
+    },
+    {
+      "label": "שירותי שיווק תוכן",
+      "href": "https://neolines.co.il/he/services/content-marketing/he-content-marketing-services/",
+      "path": "/he/services/content-marketing/he-content-marketing-services/"
+    },
+    {
+      "label": "שירותי ניהול PPC",
+      "href": "https://neolines.co.il/he/services/pay-per-click-marketing-ppc/he-ppc-management-services/",
+      "path": "/he/services/pay-per-click-marketing-ppc/he-ppc-management-services/"
+    },
+    {
+      "label": "שירותי אנליטיקה",
+      "href": "https://neolines.co.il/he/services/analytics-services/he-analytics-services/",
+      "path": "/he/services/analytics-services/he-analytics-services/"
+    },
+    {
+      "label": "שירותי SEO",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/he-seo-services/",
+      "path": "/he/services/search-engine-optimization-seo/he-seo-services/"
+    },
+    {
+      "label": "פיתוח אסטרטגיות SEO",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/seo-strategy-development/",
+      "path": "/he/services/search-engine-optimization-seo/seo-strategy-development/"
+    },
+    {
+      "label": "SEO טכני",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/he-technical-seo/",
+      "path": "/he/services/search-engine-optimization-seo/he-technical-seo/"
+    },
+    {
+      "label": "On-Page SEO",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/he-on-page-seo/",
+      "path": "/he/services/search-engine-optimization-seo/he-on-page-seo/"
+    },
+    {
+      "label": "Off-Page SEO",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/he-off-page-seo/",
+      "path": "/he/services/search-engine-optimization-seo/he-off-page-seo/"
+    },
+    {
+      "label": "SEO מקומי",
+      "href": "https://neolines.co.il/he/services/search-engine-optimization-seo/he-local-seo/",
+      "path": "/he/services/search-engine-optimization-seo/he-local-seo/"
+    },
+    {
+      "label": "ניהול מדיה חברתית",
+      "href": "https://neolines.co.il/he/services/social-media-marketing/he-social-media-marketing/",
+      "path": "/he/services/social-media-marketing/he-social-media-marketing/"
+    },
+    {
+      "label": "שירותים ארגוניים",
+      "href": "https://neolines.co.il/he/services/enterprise-services-he/",
+      "path": "/he/services/enterprise-services-he/"
+    },
+    {
+      "label": "פתרונות מקיפים",
+      "href": "https://neolines.co.il/he/services/enterprise-services/comprehensive-solutions-he-seo/",
+      "path": "/he/services/enterprise-services/comprehensive-solutions-he-seo/"
+    },
+    {
+      "label": "סיפורי הצלחה",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Case Studies",
+      "href": "https://neolines.co.il/case-studies/",
+      "path": "/case-studies/"
+    },
+    {
+      "label": "חברה",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Pricing Guide",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "Testimonials",
+      "href": "https://neolines.co.il/company/testimonials/",
+      "path": "/company/testimonials/"
+    },
+    {
+      "label": "פרסים",
+      "href": "https://neolines.co.il/he/company/awards-he/",
+      "path": "/he/company/awards-he/"
+    },
+    {
+      "label": "תעודות",
+      "href": "https://neolines.co.il/he/company/certificates-he/",
+      "path": "/he/company/certificates-he/"
+    },
+    {
+      "label": "קריירה",
+      "href": "https://neolines.co.il/he/company/careers-he/",
+      "path": "/he/company/careers-he/"
+    },
+    {
+      "label": "על החברה",
+      "href": "https://neolines.co.il/he/company/he-about/",
+      "path": "/he/company/he-about/"
+    },
+    {
+      "label": "ערכים",
+      "href": "https://neolines.co.il/he/company/he-values/",
+      "path": "/he/company/he-values/"
+    },
+    {
+      "label": "סיפור החברה",
+      "href": "https://neolines.co.il/he/company/he-story/",
+      "path": "/he/company/he-story/"
+    },
+    {
+      "label": "לקוחות",
+      "href": "https://neolines.co.il/he/company/he-clients/",
+      "path": "/he/company/he-clients/"
+    },
+    {
+      "label": "צוות",
+      "href": "https://neolines.co.il/he/company/he-team/",
+      "path": "/he/company/he-team/"
+    },
+    {
+      "label": "מדיה",
+      "href": "",
+      "path": ""
+    },
+    {
+      "label": "FAQ",
+      "href": "https://neolines.co.il/he/category/media-he/faq-he/",
+      "path": "/he/category/media-he/faq-he/"
+    },
+    {
+      "label": "חֲדָשׁוֹת",
+      "href": "https://neolines.co.il/he/category/media-he/%d7%97%d6%b2%d7%93%d6%b8%d7%a9%d7%81%d7%95%d6%b9%d7%aa/",
+      "path": "/he/category/media-he/%d7%97%d6%b2%d7%93%d6%b8%d7%a9%d7%81%d7%95%d6%b9%d7%aa/"
+    },
+    {
+      "label": "Media",
+      "href": "https://neolines.co.il/he/category/media-he/",
+      "path": "/he/category/media-he/"
+    },
+    {
+      "label": "SEO",
+      "href": "https://neolines.co.il/he/category/media-he/seo-he/",
+      "path": "/he/category/media-he/seo-he/"
+    },
+    {
+      "label": "צור קשר",
+      "href": "https://neolines.co.il/he/company/contact-he/",
+      "path": "/he/company/contact-he/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/",
+      "path": "/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/he/neolines-main-hebru-page/",
+      "path": "/he/neolines-main-hebru-page/"
+    },
+    {
+      "label": "",
+      "href": "https://neolines.co.il/ru/neolines-main-russian-page/",
+      "path": "/ru/neolines-main-russian-page/"
+    }
+  ]
+}
