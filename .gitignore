@@ -10,11 +10,8 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
-/media
 *.db
 *.db-journal
 /test-results/
 /playwright-report/
 .wp-source
-public/media/*
-!public/media/.gitkeep

@@ -1,0 +1,157 @@
+
+---Upload files---
+The import files were successfully uploaded!
+Initial max execution time = 60
+Files info:
+Site URL = http://localhost:8082/wordpress
+Data file = W:\domains\localhost\wordpress/wp-content/uploads/2021/08/itsolve.xml
+Widget file = W:\domains\localhost\wordpress/wp-content/uploads/2021/08/itsolve.wie
+Customizer file = W:\domains\localhost\wordpress/wp-content/uploads/2021/08/itsolve.dat
+Redux files:
+itsolve_opt -> W:\domains\localhost\wordpress/wp-content/uploads/2021/08/itsolve_opt.json 
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+---Importing widgets---
+Sidebar : 
+
+Search - No Title - Imported
+EM Recent Posts - Popular Post - Imported
+Categories - No Title - Imported
+Tag Cloud - Tag Cloud - Imported
+Calendar - Calander - Imported
+
+Page : 
+
+Navigation Menu - No Title - Imported
+
+
+
+---Importing Redux settings---
+Redux settings import for: itsolve_opt finished successfully!
+
+---Importing customizer settings---
+Customizer settings import finished!

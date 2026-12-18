@@ -23,7 +23,7 @@ loadEnv()
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://neolines.co.il'
 
 export default buildConfig({
   serverURL: siteUrl,
