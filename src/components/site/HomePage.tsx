@@ -65,7 +65,7 @@ export function HomePage({
     solution: doc.solution || '',
     impact: (doc.impact || []).map((row) => row.point).filter((point): point is string => Boolean(point)),
   }))
-  const caseItems = cmsCaseItems.length >= 4 ? cmsCaseItems : [...cmsCaseItems, ...t.cases.items]
+  const caseItems = cmsCaseItems.length >= 4 ? cmsCaseItems : [...cmsCaseItems, ...t.cases.items.map((item) => ({ ...item, coverUrl: '', path: '' }))]
   const articleItems = cmsArticles.length
     ? cmsArticles.map((doc) => ({
         tag: doc.tag || '',
@@ -75,7 +75,7 @@ export function HomePage({
         coverUrl: doc.coverUrl || '',
         href: doc.path || undefined,
       }))
-    : t.insights.articles.map((art) => ({ ...art, href: undefined as string | undefined }))
+    : t.insights.articles.map((art) => ({ ...art, href: undefined as string | undefined, coverUrl: '' }))
 
   const filteredCases =
     activeFilter === 'all'

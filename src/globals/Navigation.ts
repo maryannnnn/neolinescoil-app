@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { nlTable } from '../cms/nlTable'
+import { nl } from '../cms/nlTable'
 
 const navLinkFields = [
   {
@@ -17,7 +17,7 @@ const navLinkFields = [
 
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
-  dbName: nlTable,
+  dbName: nl('navigation'),
   label: 'Navigation / Menus',
   access: {
     read: () => true,

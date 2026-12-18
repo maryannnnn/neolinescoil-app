@@ -46,10 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
   const seo = found.doc.seo
+  const blurb = found.doc as { excerpt?: string | null; summary?: string | null; coverUrl?: string | null }
   const title = yoastPlain(seo?.metaTitle || '') || found.doc.title
-  const description = yoastPlain(seo?.metaDescription || '') || found.doc.excerpt || found.doc.summary || undefined
+  const description = yoastPlain(seo?.metaDescription || '') || blurb.excerpt || blurb.summary || undefined
   const canonical = seo?.canonical || path
-  const cover = typeof found.doc.coverUrl === 'string' ? found.doc.coverUrl : undefined
+  const cover = typeof blurb.coverUrl === 'string' ? blurb.coverUrl : undefined
   const blocked = typeof seo?.robots === 'string' && /noindex/i.test(seo.robots)
   return {
     title,

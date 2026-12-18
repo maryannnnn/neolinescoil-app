@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = raw as Locale
   const t = CONTENT[locale]
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://neolines.co.il'
-  let front: Awaited<ReturnType<typeof findFrontPage>> = null
+  let front: Awaited<ReturnType<typeof findFrontPage>> | null = null
   try {
     front = await findFrontPage(locale)
   } catch {

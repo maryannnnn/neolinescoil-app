@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import type { Where } from 'payload'
 
 import type { Locale } from '@/i18n/config'
 import { getCMS, normalizePublicPath, type CmsCollection } from '@/lib/cms'
@@ -90,7 +91,7 @@ function toItem(locale: Locale, doc: Listed, exclude: string): ArchiveItem | nul
   }
 }
 
-async function findListed(locale: Locale, where: Record<string, unknown>) {
+async function findListed(locale: Locale, where: Where) {
   const payload = await getCMS()
   const docs: Listed[] = []
   for (const collection of COLLECTIONS) {
