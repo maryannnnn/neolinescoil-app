@@ -545,7 +545,7 @@ export function HomePage({
                       <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
                     ))}
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300">"{rev.text}"</p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300">{`"${rev.text}"`}</p>
                 </div>
                 <div className="mt-6 border-t border-white/10 pt-3">
                   <div className="text-sm font-bold text-white">{rev.author}</div>
