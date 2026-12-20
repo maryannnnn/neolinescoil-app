@@ -35,14 +35,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const found = await findContentByPath(locale, path).catch(() => null)
   if (!found) {
+    if (isHubListing(path)) {
+      const title = archiveKicker(locale, hubMode(path) === 'areas' ? 'case-studies' : 'media')
+      return {
+        title,
+        alternates: { canonical: path },
+        robots: { index: true, follow: true },
+      }
+    }
     const stem = categoryStem(locale, path)
     if (!stem) return {}
     const archive = await loadArchive(locale, stem).catch(() => null)
     if (!archive) return {}
     return {
-      title: archive.title,
+      title: archive.metaTitle,
+      description: archive.metaDescription,
       alternates: { canonical: path },
-      openGraph: { title: archive.title, type: 'website' },
+      openGraph: { title: archive.metaTitle, description: archive.metaDescription, type: 'website' },
+      robots: { index: true, follow: true },
     }
   }
   const seo = found.doc.seo
@@ -103,6 +113,8 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
             items={related}
             path={path}
             page={page}
+            filterMode={hubMode(path)}
+            level="h2"
           />
         ) : null}
       </>
@@ -112,14 +124,47 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
   if (!stem) notFound()
   const archive = await loadArchive(locale, stem).catch(() => null)
   if (!archive) notFound()
+  const hub = isHubListing(path) ? hubMode(path) : undefined
+  const heading = hub ? archiveKicker(locale, hub === 'areas' ? 'case-studies' : 'media') : archive.title
+  const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://neolines.co.il'
+  const listed = archive.items.slice(0, 12).map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.title,
+    url: `${site}${item.path}`,
+  }))
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: heading,
+    description: archive.summary,
+    url: `${site}${path}`,
+    mainEntity: { '@type': 'ItemList', itemListElement: listed },
+  }
   return (
-    <ContentIndex
-      locale={locale}
-      kicker={archiveKicker(locale, stem)}
-      title={archive.title}
-      items={archive.items}
-      path={path}
-      page={page}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <ContentIndex
+        locale={locale}
+        kicker={hub ? undefined : archiveKicker(locale, archive.kind === 'cases' ? 'case-studies' : 'media')}
+        title={heading}
+        summary={hub ? undefined : archive.summary}
+        items={archive.items}
+        path={path}
+        page={page}
+        filterMode={hub}
+      />
+    </>
   )
+}
+
+function isHubListing(path: string) {
+  return Boolean(hubMode(path)) && !path.includes('/category/')
+}
+
+function hubMode(path: string): 'areas' | 'topics' | undefined {
+  const local = path.replace(/^\/(ru|he)(?=\/)/, '') || '/'
+  if (local === '/case-studies/' || local.endsWith('/case-studies/')) return 'areas'
+  if (local === '/media/' || local === '/media-ru/' || local === '/media-he/' || local.startsWith('/topics/')) return 'topics'
+  return undefined
 }

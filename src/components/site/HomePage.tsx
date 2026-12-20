@@ -15,11 +15,12 @@ import {
   Search,
   Send,
   Sparkles,
-  Star,
 } from 'lucide-react'
 
+import { GoogleReviews } from '@/components/site/GoogleReviews'
 import { CONTENT } from '@/i18n/content'
 import { type Locale } from '@/i18n/config'
+import { allAreasLabel, categoryFilters, primaryCategory, readCategories, type PublicCategory } from '@/lib/category-public'
 import { visibilityMessage, whatsappLink } from '@/lib/whatsapp'
 
 type CmsDoc = {
@@ -30,6 +31,7 @@ type CmsDoc = {
   category?: string | null
   summary?: string | null
   coverUrl?: string | null
+  categories?: unknown
   tag?: string | null
   readTime?: string | null
   challenge?: string | null
@@ -54,6 +56,7 @@ export function HomePage({
   const cmsCaseItems = cmsCases.map((doc) => ({
     id: String(doc.id ?? `${doc.slug || 'case'}`),
     category: doc.category || 'enterprise',
+    categories: readCategories(doc.categories),
     categoryLabel: doc.category || '',
     title: doc.title || '',
     metric: '',
@@ -65,7 +68,8 @@ export function HomePage({
     solution: doc.solution || '',
     impact: (doc.impact || []).map((row) => row.point).filter((point): point is string => Boolean(point)),
   }))
-  const caseItems = cmsCaseItems.length >= 4 ? cmsCaseItems : [...cmsCaseItems, ...t.cases.items.map((item) => ({ ...item, coverUrl: '', path: '' }))]
+  const caseItems = cmsCaseItems.length >= 4 ? cmsCaseItems : [...cmsCaseItems, ...t.cases.items.map((item) => ({ ...item, coverUrl: '', path: '', categories: [] as PublicCategory[] }))]
+  const areaFilters = categoryFilters(caseItems, 'areas', 8)
   const articleItems = cmsArticles.length
     ? cmsArticles.map((doc) => ({
         tag: doc.tag || '',
@@ -80,7 +84,7 @@ export function HomePage({
   const filteredCases =
     activeFilter === 'all'
       ? caseItems
-      : caseItems.filter((item) => item.category === activeFilter);
+      : caseItems.filter((item) => item.categories?.some((category) => category.slug === activeFilter));
 
   const askOnWhatsapp = (extra = '') =>
     whatsappLink(extra ? `${visibilityMessage(locale)} ${extra}` : visibilityMessage(locale))
@@ -92,16 +96,9 @@ export function HomePage({
       className="min-h-screen bg-[#07090E] text-slate-100 transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-200"
     >
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden a11y-ambient">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-emerald-500/[0.07] blur-[140px]" />
-        <div className="absolute top-[35%] right-[-10%] h-[420px] w-[420px] rounded-full bg-cyan-500/[0.05] blur-[130px]" />
-        <div
-          className="absolute inset-0 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
-            backgroundSize: '64px 64px'
-          }}
-        />
+        <div className="nl-glow-a absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full blur-[140px]" />
+        <div className="nl-glow-b absolute top-[35%] right-[-10%] h-[420px] w-[420px] rounded-full blur-[130px]" />
+        <div className="nl-grid absolute inset-0" />
       </div>
 
       {/* ====================================================================
@@ -121,7 +118,7 @@ export function HomePage({
 
               <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[54px] lg:leading-[1.1]">
                 {t.hero.titleLine1}{' '}
-                <span className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+                <span className="nl-title-accent">
                   {t.hero.titleLine2}
                 </span>
               </h1>
@@ -327,17 +324,29 @@ export function HomePage({
 
             {/* Category Filter Pills */}
             <div className="flex flex-wrap gap-2">
-              {t.cases.filters.map((filter) => (
+              <button
+                type="button"
+                onClick={() => setActiveFilter('all')}
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                  activeFilter === 'all'
+                    ? 'bg-white text-slate-950 shadow-md'
+                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
+                }`}
+              >
+                {allAreasLabel(locale)}
+              </button>
+              {areaFilters.map((filter) => (
                 <button
-                  key={filter.id}
-                  onClick={() => setActiveFilter(filter.id)}
+                  key={filter.slug}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.slug)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                    activeFilter === filter.id
+                    activeFilter === filter.slug
                       ? 'bg-white text-slate-950 shadow-md'
                       : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
                   }`}
                 >
-                  {filter.label}
+                  {filter.name}
                 </button>
               ))}
             </div>
@@ -357,7 +366,7 @@ export function HomePage({
                 <div className="p-6">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-medium text-slate-400">
-                    {project.categoryLabel}
+                    {primaryCategory(project.categories || [])?.name || project.categoryLabel}
                   </span>
                   <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
                     {project.metric}
@@ -436,10 +445,6 @@ export function HomePage({
                   </div>
 
                   <h3 className="mt-5 text-xl font-bold text-white">{plan.name}</h3>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-mono text-3xl font-bold text-white">{plan.price}</span>
-                  </div>
-                  <p className="mt-1 font-mono text-xs text-slate-400">{plan.period}</p>
 
                   <p className="mt-4 text-sm leading-relaxed text-slate-300">{plan.desc}</p>
 
@@ -512,49 +517,12 @@ export function HomePage({
           </div>
         </section>
 
-        {/* Verified Google Reviews */}
-        <section id="reviews" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">
-                {t.reviews.eyebrow}
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                {t.reviews.title}
-              </h2>
-            </div>
-            <div className="flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400" />
-                ))}
-              </div>
-              <span className="text-xs font-semibold text-amber-200">{t.reviews.ratingText}</span>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.reviews.items.map((rev, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B0F19] p-6"
-              >
-                <div>
-                  <div className="flex text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300">{`"${rev.text}"`}</p>
-                </div>
-                <div className="mt-6 border-t border-white/10 pt-3">
-                  <div className="text-sm font-bold text-white">{rev.author}</div>
-                  <div className="font-mono text-[11px] text-slate-400">{rev.role}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <GoogleReviews
+          locale={locale}
+          eyebrow={t.reviews.eyebrow}
+          title={t.reviews.title}
+          ratingText={t.reviews.ratingText}
+        />
       </main>
 
       {/* ====================================================================

@@ -8,6 +8,7 @@ import { ArrowUpRight, ChevronDown, Menu, Terminal, X } from 'lucide-react'
 import { NAVIGATION, type NavLink, type TopNavItem } from '@/config/navigation'
 import { CONTENT } from '@/i18n/content'
 import { isLocale, locales, type Locale } from '@/i18n/config'
+import { ThemeBar } from '@/components/site/ThemeBar'
 import { auditMessage, whatsappLink } from '@/lib/whatsapp'
 
 function NavAnchor({
@@ -300,6 +301,7 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
       onMouseLeave={scheduleClose}
       onMouseEnter={clearTimer}
     >
+      <ThemeBar locale={locale} />
       <div className="border-b border-white/10 bg-[#07090E]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-3">
@@ -390,6 +392,9 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
               <Link
                 key={code}
                 href={`/${code}`}
+                onClick={() => {
+                  document.cookie = `nl-locale=${code};path=/;max-age=31536000;samesite=lax`
+                }}
                 className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase transition-all ${
                   locale === code ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
                 }`}

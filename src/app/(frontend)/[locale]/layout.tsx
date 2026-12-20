@@ -11,6 +11,7 @@ import { CONTENT } from '@/i18n/content'
 import { findFrontPage, findNavigation } from '@/lib/cms'
 import { navFromCms } from '@/lib/nav-from-cms'
 import '../globals.css'
+import '@/design/palettes.css'
 
 type Props = {
   children: ReactNode
@@ -42,6 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     description: seo?.metaDescription || t.hero.subtitle,
     metadataBase: new URL(site),
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      ],
+    },
     robots: { index: true, follow: true },
     alternates: {
       canonical: locale === 'en' ? site : `${site}/${locale}`,
@@ -75,7 +83,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   }
 
   return (
-    <html lang={meta.htmlLang} dir={meta.dir} suppressHydrationWarning>
+    <html lang={meta.htmlLang} dir={meta.dir} data-palette="signal" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -85,7 +93,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=JSON.parse(localStorage.getItem('neolines-a11y')||'null');if(!s)return;var r=document.documentElement;if(s.textScale)r.setAttribute('data-a11y-text',String(s.textScale));if(s.lineHeight)r.setAttribute('data-a11y-line',String(s.lineHeight));if(s.letterSpacing)r.setAttribute('data-a11y-letter',String(s.letterSpacing));if(s.contrast)r.setAttribute('data-a11y-contrast','');if(s.invert)r.setAttribute('data-a11y-invert','');if(s.reduceMotion)r.setAttribute('data-a11y-motion','');if(s.underlineLinks)r.setAttribute('data-a11y-underline','');if(s.highlightLinks)r.setAttribute('data-a11y-highlight','');if(s.readable)r.setAttribute('data-a11y-readable','');}catch(e){}})();`,
+            __html: `(function(){try{var r=document.documentElement;var p=localStorage.getItem('neolines-palette');if(p==='signal'||p==='brief'||p==='model'||p==='index'||p==='atelier'||p==='terminal'||p==='audit')r.setAttribute('data-palette',p);var s=JSON.parse(localStorage.getItem('neolines-a11y')||'null');if(!s)return;if(s.textScale)r.setAttribute('data-a11y-text',String(s.textScale));if(s.lineHeight)r.setAttribute('data-a11y-line',String(s.lineHeight));if(s.letterSpacing)r.setAttribute('data-a11y-letter',String(s.letterSpacing));if(s.contrast)r.setAttribute('data-a11y-contrast','');if(s.invert)r.setAttribute('data-a11y-invert','');if(s.reduceMotion)r.setAttribute('data-a11y-motion','');if(s.underlineLinks)r.setAttribute('data-a11y-underline','');if(s.highlightLinks)r.setAttribute('data-a11y-highlight','');if(s.readable)r.setAttribute('data-a11y-readable','');}catch(e){}})();`,
           }}
         />
       </head>

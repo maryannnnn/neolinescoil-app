@@ -8,6 +8,7 @@ import { OfferBand, splitArticleHtml } from '@/components/site/OfferBand'
 import type { ArchiveItem } from '@/lib/archives'
 import { extractH1, sanitizeWpHtml } from '@/lib/sanitize-html'
 import type { Locale } from '@/i18n/config'
+import { categoryHref, displayCategories, readCategories } from '@/lib/category-public'
 
 type Doc = {
   title?: string | null
@@ -23,6 +24,7 @@ type Doc = {
   comments?: { author?: string | null; bodyHtml?: string | null }[] | null
   coverUrl?: string | null
   albumUrls?: string | null
+  categories?: unknown
 }
 
 const ALBUM_LABEL: Record<Locale, string> = {
@@ -66,6 +68,7 @@ export function CmsDocument({
 }) {
   const html = doc.bodyHtml || ''
   const h1 = doc.seo?.h1 || extractH1(html, doc.title || '')
+  const categories = offers ? displayCategories(readCategories(doc.categories)) : []
   const intro = sanitizeWpHtml(doc.excerpt || doc.summary || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
   const article = offers ? splitArticleHtml(html) : { before: html, after: '' }
   const album = albumImages(doc.albumUrls)
@@ -76,6 +79,19 @@ export function CmsDocument({
     <main className="relative z-10 mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">{kicker}</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
+      {categories.length ? (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <Link
+              key={category.slug}
+              href={categoryHref(locale, category.slug)}
+              className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/50 hover:text-white"
+            >
+              {category.name}
+            </Link>
+          ))}
+        </div>
+      ) : null}
       {doc.coverUrl ? (
         <img src={doc.coverUrl} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />
       ) : null}

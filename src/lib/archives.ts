@@ -2,16 +2,13 @@ import { cache } from 'react'
 import type { Where } from 'payload'
 
 import type { Locale } from '@/i18n/config'
+import { type ArchiveItem } from '@/lib/archive-view'
+import { categoryCopy, displayCategories, readCategories } from '@/lib/category-public'
 import { getCMS, normalizePublicPath, type CmsCollection } from '@/lib/cms'
 
 const COLLECTIONS: CmsCollection[] = ['articles', 'cases', 'services', 'pages']
 
-export type ArchiveItem = {
-  title: string
-  path: string
-  summary: string
-  coverUrl?: string
-}
+export type { ArchiveItem } from '@/lib/archive-view'
 
 type Listed = {
   title?: string | null
@@ -19,6 +16,7 @@ type Listed = {
   excerpt?: string | null
   summary?: string | null
   coverUrl?: string | null
+  categories?: unknown
 }
 
 function safeDecode(value: string) {
@@ -86,8 +84,9 @@ function toItem(locale: Locale, doc: Listed, exclude: string): ArchiveItem | nul
   return {
     title,
     path,
-    summary: plain(doc.excerpt || doc.summary).slice(0, 180),
+    summary: plain(doc.excerpt || doc.summary).slice(0, 220),
     coverUrl: doc.coverUrl || undefined,
+    categories: displayCategories(readCategories(doc.categories), 4),
   }
 }
 
@@ -99,7 +98,7 @@ async function findListed(locale: Locale, where: Where) {
       collection,
       where,
       limit: 300,
-      depth: 0,
+      depth: 1,
       sort: 'title',
     })
     docs.push(...(result.docs as Listed[]))
@@ -161,7 +160,8 @@ export const loadArchive = cache(async (locale: Locale, stem: string) => {
   const needles = needlesFor(normalized)
   const byPath = await listByPrefixes(locale, needles, normalized)
   const last = normalized.split('/').filter(Boolean).pop() || ''
-  const items = byPath.length ? byPath : await listBySlug(locale, safeDecode(last), normalized)
+  const bySlug = await listBySlug(locale, safeDecode(last), normalized)
+  const items = uniqueArchiveItems([...byPath, ...bySlug])
   const payload = await getCMS()
   const categories = await payload.find({
     collection: 'categories',
@@ -170,9 +170,27 @@ export const loadArchive = cache(async (locale: Locale, stem: string) => {
     depth: 0,
   })
   const named = categories.docs.find((doc) => typeof doc.name === 'string' && doc.name.trim())
-  const title = (named?.name as string | undefined) || safeDecode(last).replace(/[-_]+/g, ' ')
-  return { title, items }
+  const name = (named?.name as string | undefined) || safeDecode(last).replace(/[-_]+/g, ' ')
+  const kind = items.some((item) => item.path.includes('/case-studies/')) ? 'cases' : 'media'
+  const copy = categoryCopy(locale, name, kind)
+  return {
+    title: copy.h1,
+    summary: copy.summary,
+    metaTitle: copy.metaTitle,
+    metaDescription: copy.metaDescription,
+    kind,
+    items,
+  }
 })
+
+function uniqueArchiveItems(items: ArchiveItem[]) {
+  const seen = new Set<string>()
+  return items.filter((item) => {
+    if (seen.has(item.path)) return false
+    seen.add(item.path)
+    return true
+  })
+}
 
 export function archiveKicker(locale: Locale, stem: string) {
   const labels = stem.includes('case-studies')
@@ -185,29 +203,9 @@ export function sectionLabel(locale: Locale) {
   return { en: 'In this section', ru: 'В этом разделе', he: 'במדור הזה' }[locale]
 }
 
-export const ARCHIVE_PAGE_SIZE = 18
-
-export function pageOf<T>(items: T[], page: number) {
-  const totalPages = Math.max(1, Math.ceil(items.length / ARCHIVE_PAGE_SIZE) || 1)
-  const current = Math.min(Math.max(Number.isFinite(page) ? page : 1, 1), totalPages)
-  const start = (current - 1) * ARCHIVE_PAGE_SIZE
-  return {
-    items: items.slice(start, start + ARCHIVE_PAGE_SIZE),
-    current,
-    totalPages,
-    total: items.length,
-  }
-}
+export { ARCHIVE_PAGE_SIZE, emptyArchiveLabel, pageOf } from '@/lib/archive-view'
 
 export function isCardListing(path: string) {
   const local = path.replace(/^\/(ru|he)(?=\/)/, '') || '/'
   return local === '/case-studies/' || local === '/media/' || local.includes('/category/')
-}
-
-export function emptyArchiveLabel(locale: Locale) {
-  return {
-    en: 'No published pages in this section yet.',
-    ru: 'В этом разделе пока нет опубликованных страниц.',
-    he: 'אין עדיין עמודים שפורסמו במדור הזה.',
-  }[locale]
 }

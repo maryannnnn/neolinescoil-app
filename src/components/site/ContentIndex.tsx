@@ -1,6 +1,8 @@
 import Link from 'next/link'
 
+import { CardGrid, CategoryBrowser } from '@/components/site/CategoryBrowser'
 import type { Locale } from '@/i18n/config'
+import { categoryFilters, type PublicCategory } from '@/lib/category-public'
 import { emptyArchiveLabel, pageOf, type ArchiveItem } from '@/lib/archives'
 
 const pagerLabel = {
@@ -23,6 +25,9 @@ export function ContentIndex({
   path = '',
   page = 1,
   nested = false,
+  summary,
+  filterMode,
+  level,
 }: {
   locale: Locale
   kicker?: string
@@ -31,42 +36,31 @@ export function ContentIndex({
   path?: string
   page?: number
   nested?: boolean
+  summary?: string
+  filterMode?: 'areas' | 'topics'
+  level?: 'h1' | 'h2'
 }) {
   const Tag = nested ? 'section' : 'main'
-  const Heading = nested ? 'h2' : 'h1'
+  const Heading = level || (nested ? 'h2' : 'h1')
   const view = pageOf(items, page)
   const labels = pagerLabel[locale]
+  const filters: PublicCategory[] = filterMode ? categoryFilters(items, filterMode, filterMode === 'areas' ? 10 : 8) : []
 
   return (
     <Tag className={nested ? 'mt-14' : 'relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8'}>
       {kicker ? <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">{kicker}</p> : null}
-      <Heading className={`${kicker ? 'mt-3' : ''} text-3xl font-bold tracking-tight text-white ${nested ? 'text-2xl' : 'sm:text-5xl'}`}>
+      <Heading className={`${kicker ? 'mt-3' : ''} max-w-4xl text-3xl font-bold tracking-tight text-white ${nested ? 'text-2xl' : 'sm:text-5xl'}`}>
         {title}
       </Heading>
-      {view.items.length ? (
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {view.items.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F19] transition hover:-translate-y-1 hover:border-emerald-400/40"
-            >
-              {item.coverUrl ? (
-                <img src={item.coverUrl} alt="" className="aspect-[16/10] w-full object-cover" />
-              ) : (
-                <div className="aspect-[16/10] w-full bg-white/[0.03]" />
-              )}
-              <span className="block p-5">
-                <span className="block text-lg font-semibold leading-snug text-white group-hover:text-emerald-300">{item.title}</span>
-                {item.summary ? <span className="mt-2 block text-sm font-normal leading-6 text-slate-400">{item.summary}</span> : null}
-              </span>
-            </Link>
-          ))}
-        </div>
+      {summary ? <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">{summary}</p> : null}
+      {filterMode ? (
+        <CategoryBrowser locale={locale} items={items} filters={filters} mode={filterMode} />
+      ) : view.items.length ? (
+        <CardGrid items={view.items} />
       ) : (
         <p className="mt-8 text-slate-400">{emptyArchiveLabel(locale)}</p>
       )}
-      {view.totalPages > 1 && path ? (
+      {!filterMode && view.totalPages > 1 && path ? (
         <nav className="mt-8 flex flex-wrap items-center justify-between gap-3 text-sm" aria-label={labels.status(view.current, view.totalPages)}>
           {view.current > 1 ? (
             <Link href={pageHref(path, view.current - 1)} className="rounded-lg border border-white/10 px-4 py-2 text-white hover:border-emerald-400/40">

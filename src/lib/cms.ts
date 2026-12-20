@@ -106,7 +106,7 @@ export async function listCaseStudies(locale: Locale, limit = 9) {
     },
     sort: '-publishedAt',
     limit: 60,
-    depth: 0,
+    depth: 1,
   })
   return result.docs
     .filter((doc) => {
@@ -132,6 +132,41 @@ export async function listPublished(collection: CmsCollection, locale: Locale, l
     depth: 1,
   })
   return result.docs
+}
+
+export async function listCategoryPaths() {
+  const payload = await getCMS()
+  const paths: { path: string }[] = []
+  const seen = new Set<string>()
+  for (const collection of ['articles', 'cases'] as const) {
+    let page = 1
+    while (page <= 15) {
+      const result = await payload.find({
+        collection,
+        depth: 1,
+        limit: 100,
+        page,
+        select: { locale: true, categories: true },
+      })
+      for (const doc of result.docs) {
+        const locale = doc.locale
+        if (locale !== 'en' && locale !== 'ru' && locale !== 'he') continue
+        const categories = Array.isArray(doc.categories) ? doc.categories : []
+        for (const category of categories) {
+          if (!category || typeof category !== 'object' || !('slug' in category)) continue
+          const slug = String(category.slug || '')
+          if (!slug) continue
+          const path = locale === 'en' ? `/category/${slug}/` : `/${locale}/category/${slug}/`
+          if (seen.has(path)) continue
+          seen.add(path)
+          paths.push({ path })
+        }
+      }
+      if (!result.hasNextPage) break
+      page += 1
+    }
+  }
+  return paths
 }
 
 export async function listAllContentPaths() {

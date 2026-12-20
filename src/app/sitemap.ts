@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { locales } from '@/i18n/config'
-import { listAllContentPaths } from '@/lib/cms'
+import { listAllContentPaths, listCategoryPaths } from '@/lib/cms'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://neolines.co.il'
@@ -20,6 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${site}${entry.path}`,
         lastModified: entry.updatedAt ? new Date(entry.updatedAt) : new Date(),
       })
+    }
+    const categories = await listCategoryPaths()
+    for (const entry of categories) {
+      items.push({ url: `${site}${entry.path}`, lastModified: new Date() })
     }
   } catch {
     items.push(
