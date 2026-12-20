@@ -1,6 +1,8 @@
 import type { Locale } from '@/i18n/config'
 
 export const PALETTE_IDS = ['signal', 'brief', 'model', 'index', 'atelier', 'terminal', 'audit'] as const
+/** Designs kept in the stylesheet. Only these are offered in the theme bar. */
+export const VISIBLE_PALETTE_IDS = ['brief'] as const
 export type PaletteId = (typeof PALETTE_IDS)[number]
 
 export const PALETTE_STORAGE_KEY = 'neolines-palette'

@@ -56,7 +56,7 @@ export function ContentIndex({
       {filterMode ? (
         <CategoryBrowser locale={locale} items={items} filters={filters} mode={filterMode} />
       ) : view.items.length ? (
-        <CardGrid items={view.items} />
+        <CardGrid locale={locale} items={view.items} />
       ) : (
         <p className="mt-8 text-slate-400">{emptyArchiveLabel(locale)}</p>
       )}

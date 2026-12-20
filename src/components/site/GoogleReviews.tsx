@@ -6,10 +6,27 @@ import { Star } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from '@/lib/google-reviews'
 
-const CONTROLS: Record<Locale, { prev: string; next: string }> = {
-  en: { prev: 'Previous review', next: 'Next review' },
-  ru: { prev: 'Предыдущий отзыв', next: 'Следующий отзыв' },
-  he: { prev: 'ביקורת קודמת', next: 'ביקורת הבאה' },
+const CONTROLS: Record<Locale, { prev: string; next: string; more: string; less: string }> = {
+  en: { prev: 'Previous review', next: 'Next review', more: 'Read more', less: 'Show less' },
+  ru: { prev: 'Предыдущий отзыв', next: 'Следующий отзыв', more: 'Развернуть отзыв', less: 'Свернуть' },
+  he: { prev: 'ביקורת קודמת', next: 'ביקורת הבאה', more: 'לקרוא עוד', less: 'להסתיר' },
+}
+
+function ReviewText({ text, more, less }: { text: string; more: string; less: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-4 flex flex-1 flex-col">
+      <p className={`nl-review-copy text-sm leading-relaxed text-slate-300 ${open ? '' : 'line-clamp-5'}`}>{text}</p>
+      <button
+        type="button"
+        className="mt-3 self-start border-b border-current text-sm font-semibold text-white"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? less : more}
+      </button>
+    </div>
+  )
 }
 
 function reviewDate(time: string, locale: Locale) {
@@ -98,9 +115,9 @@ export function GoogleReviews({
             key={review.name}
             data-review=""
             dir="auto"
-            className="nl-review-card flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B0F19] p-6"
+            className="nl-review-card flex h-full flex-col rounded-2xl border border-white/10 bg-[#0B0F19] p-6"
           >
-            <div>
+            <div className="flex h-full flex-col">
               <div className="flex items-center gap-3">
                 <span className="relative h-10 w-10 shrink-0">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/15 text-sm font-bold text-amber-700">
@@ -130,7 +147,7 @@ export function GoogleReviews({
                   <Star key={star} className="h-3.5 w-3.5 fill-amber-400" />
                 ))}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">{review.text}</p>
+              <ReviewText text={review.text} more={CONTROLS[locale].more} less={CONTROLS[locale].less} />
             </div>
           </article>
         ))}

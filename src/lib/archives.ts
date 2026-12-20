@@ -76,11 +76,24 @@ function plain(value?: string | null) {
   return (value || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim()
 }
 
+function fitsLocale(locale: Locale, title: string, path: string) {
+  if (locale === 'en' && /^\/(ru|he)\//.test(path)) return false
+  if (locale === 'ru' && /^\/he\//.test(path)) return false
+  if (locale === 'he' && /^\/ru\//.test(path)) return false
+  const hebrew = (title.match(/[\u0590-\u05FF]/g) || []).length
+  const cyrillic = (title.match(/[А-Яа-яЁё]/g) || []).length
+  const letters = (title.match(/\p{L}/gu) || []).length || 1
+  if ((locale === 'en' || locale === 'ru') && hebrew / letters > 0.35) return false
+  if (locale === 'en' && cyrillic / letters > 0.35) return false
+  if (locale === 'he' && hebrew === 0 && cyrillic / letters > 0.5) return false
+  return true
+}
+
 function toItem(locale: Locale, doc: Listed, exclude: string): ArchiveItem | null {
   const path = typeof doc.path === 'string' ? normalizePublicPath(doc.path) : ''
   if (!path || path === exclude) return null
   const title = (doc.title || '').trim()
-  if (!title) return null
+  if (!title || !fitsLocale(locale, title, path)) return null
   return {
     title,
     path,

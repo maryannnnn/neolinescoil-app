@@ -11,13 +11,22 @@ import { isLocale, locales, type Locale } from '@/i18n/config'
 import { ThemeBar } from '@/components/site/ThemeBar'
 import { auditMessage, whatsappLink } from '@/lib/whatsapp'
 
+function pageHref(locale: Locale, href: string) {
+  if (/^(https?:|mailto:|tel:|#)/.test(href)) return href
+  const path = href.startsWith('/') ? href : `/${href}`
+  if (/^\/(en|ru|he)(\/|$)/.test(path)) return path
+  return `/${locale}${path === '/' ? '' : path}`
+}
+
 function NavAnchor({
+  locale,
   href,
   children,
   className,
   onClick,
   current,
 }: {
+  locale: Locale
   href?: string
   children: ReactNode
   className?: string
@@ -31,11 +40,13 @@ function NavAnchor({
       </span>
     )
   }
+  const target = pageHref(locale, href)
   return (
     <Link
-      href={href}
+      href={target}
       className={className}
       onClick={() => {
+        document.cookie = `nl-locale=${locale};path=/;max-age=31536000;samesite=lax`
         window.setTimeout(() => onClick?.(), 0)
       }}
       aria-current={current ? 'page' : undefined}
@@ -83,7 +94,7 @@ function MegaPanel({ item, onNavigate, pathname, locale }: { item: TopNavItem; o
       <div className={`grid gap-x-8 gap-y-8 ${colClass}`}>
         {columns.map((col) => (
           <div key={`${col.heading.label}-${col.heading.href || 'heading'}`} className="min-w-0">
-            <NavAnchor
+            <NavAnchor locale={locale}
               href={col.heading.href}
               onClick={onNavigate}
               current={isActiveHref(col.heading.href, pathname, locale)}
@@ -142,7 +153,7 @@ function MegaLink({
   const active = isActiveHref(link.href, pathname, locale)
   return (
     <li>
-      <NavAnchor
+      <NavAnchor locale={locale}
         href={link.href}
         onClick={onNavigate}
         current={active}
@@ -187,7 +198,7 @@ function MobileBranch({
         const active = isActiveHref(link.href, pathname, locale)
         return (
           <li key={`${link.label}-${link.href}`}>
-            <NavAnchor
+            <NavAnchor locale={locale}
               href={link.href}
               onClick={onNavigate}
               current={active}
@@ -358,7 +369,7 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
                     <ChevronDown className={`h-3.5 w-3.5 transition ${expanded ? 'rotate-180' : ''}`} />
                   </button>
                 ) : (
-                  <NavAnchor
+                  <NavAnchor locale={locale}
                     href={item.href}
                     current={current}
                     className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition ${
@@ -438,7 +449,7 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-400">{openItemData.label}</div>
                 {openItemData.href && (
-                  <NavAnchor
+                  <NavAnchor locale={locale}
                     href={openItemData.href}
                     onClick={closeAll}
                     className="mt-1 inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white"
@@ -484,7 +495,7 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
                         <div className="pb-3 pt-1">
                           {item.columns?.map((col) => (
                             <div key={`${col.heading.label}-${col.heading.href || 'h'}`} className="mb-3">
-                              <NavAnchor
+                              <NavAnchor locale={locale}
                                 href={col.heading.href}
                                 onClick={closeAll}
                                 className="block px-2 py-1.5 text-sm font-semibold text-emerald-300"
@@ -508,7 +519,7 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
                       )}
                     </>
                   ) : (
-                    <NavAnchor
+                    <NavAnchor locale={locale}
                       href={item.href}
                       onClick={closeAll}
                       className="block rounded-lg px-2 py-2.5 text-sm font-medium text-slate-100"

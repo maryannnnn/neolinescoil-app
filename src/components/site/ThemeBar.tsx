@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { isPalette, PALETTE_STORAGE_KEY, PALETTES, type PaletteId } from '@/design/palettes'
+import { isPalette, PALETTE_STORAGE_KEY, PALETTES, VISIBLE_PALETTE_IDS, type PaletteId } from '@/design/palettes'
 import type { Locale } from '@/i18n/config'
 
 const LABELS: Record<Locale, string> = {
@@ -12,13 +12,16 @@ const LABELS: Record<Locale, string> = {
 }
 
 export function ThemeBar({ locale }: { locale: Locale }) {
-  const [active, setActive] = useState<PaletteId>('signal')
+  const [active, setActive] = useState<PaletteId>('brief')
+  const choices = PALETTES.filter((item) => (VISIBLE_PALETTE_IDS as readonly string[]).includes(item.id))
 
   useEffect(() => {
     const saved = window.localStorage.getItem(PALETTE_STORAGE_KEY)
-    const current = document.documentElement.getAttribute('data-palette')
-    if (isPalette(saved)) setActive(saved)
-    else if (isPalette(current)) setActive(current)
+    const visible = (VISIBLE_PALETTE_IDS as readonly string[]).includes(saved || '')
+    const next = visible && isPalette(saved) ? saved : 'brief'
+    setActive(next)
+    document.documentElement.setAttribute('data-palette', next)
+    window.localStorage.setItem(PALETTE_STORAGE_KEY, next)
   }, [])
 
   const choose = (id: PaletteId) => {
@@ -31,7 +34,7 @@ export function ThemeBar({ locale }: { locale: Locale }) {
     <div className="nl-themebar">
       <p className="nl-themebar-label">{LABELS[locale]}</p>
       <div className="nl-themebar-track" role="listbox" aria-label={LABELS[locale]}>
-        {PALETTES.map((item) => (
+        {choices.map((item) => (
           <button
             key={item.id}
             type="button"

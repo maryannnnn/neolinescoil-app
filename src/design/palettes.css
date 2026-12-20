@@ -391,6 +391,7 @@ html[data-palette]:not([data-a11y-contrast]) .mp-thread .mp-text :is(p, li, span
 
 .nl-reviews {
   display: flex;
+  align-items: stretch;
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -401,6 +402,10 @@ html[data-palette]:not([data-a11y-contrast]) .mp-thread .mp-text :is(p, li, span
 .nl-review-card {
   flex: 0 0 100%;
   scroll-snap-align: start;
+}
+
+.nl-review-copy {
+  min-height: calc(1.625em * 5);
 }
 
 @media (min-width: 40rem) {

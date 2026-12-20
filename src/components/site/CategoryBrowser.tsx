@@ -4,6 +4,11 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 
 import type { Locale } from '@/i18n/config'
+
+function pageHref(locale: Locale, path: string) {
+  if (/^\/(en|ru|he)(\/|$)/.test(path)) return path
+  return `/${locale}${path.startsWith('/') ? path : `/${path}`}`
+}
 import { allAreasLabel, allTopicsLabel, type PublicCategory } from '@/lib/category-public'
 import { emptyArchiveLabel, pageOf, type ArchiveItem } from '@/lib/archive-view'
 
@@ -53,7 +58,7 @@ export function CategoryBrowser({
         </div>
       ) : null}
       {view.items.length ? (
-        <CardGrid items={view.items} />
+        <CardGrid locale={locale} items={view.items} />
       ) : (
         <p className="mt-8 text-slate-400">{emptyArchiveLabel(locale)}</p>
       )}
@@ -93,7 +98,7 @@ function FilterButton({ active, onClick, children }: { active: boolean; onClick:
   )
 }
 
-export function CardGrid({ items }: { items: ArchiveItem[] }) {
+export function CardGrid({ locale, items }: { locale: Locale; items: ArchiveItem[] }) {
   return (
     <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => {
@@ -101,7 +106,7 @@ export function CardGrid({ items }: { items: ArchiveItem[] }) {
         return (
           <Link
             key={item.path}
-            href={item.path}
+            href={pageHref(locale, item.path)}
             className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F19] transition hover:-translate-y-1 hover:border-emerald-400/40"
           >
             {item.coverUrl ? (
