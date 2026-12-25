@@ -8,7 +8,6 @@ import { ArrowUpRight, ChevronDown, Menu, Terminal, X } from 'lucide-react'
 import { NAVIGATION, type NavLink, type TopNavItem } from '@/config/navigation'
 import { CONTENT } from '@/i18n/content'
 import { isLocale, locales, type Locale } from '@/i18n/config'
-import { ThemeBar } from '@/components/site/ThemeBar'
 import { auditMessage, whatsappLink } from '@/lib/whatsapp'
 
 function pageHref(locale: Locale, href: string) {
@@ -312,7 +311,6 @@ export function SiteHeader({ locale, navigation }: { locale: Locale; navigation?
       onMouseLeave={scheduleClose}
       onMouseEnter={clearTimer}
     >
-      <ThemeBar locale={locale} />
       <div className="border-b border-white/10 bg-[#07090E]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-3">
