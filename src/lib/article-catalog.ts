@@ -2,6 +2,7 @@ import { cache } from 'react'
 
 import type { Locale } from '@/i18n/config'
 import type { ArchiveItem } from '@/lib/archive-view'
+import { assignUniqueCategoryImages, categoryImageFor } from '@/lib/category-images'
 import { categoryHref, isUtilityCategory, readCategories } from '@/lib/category-public'
 import { getCMS, normalizePublicPath } from '@/lib/cms'
 
@@ -191,11 +192,13 @@ export const visibleArticleCategories = cache(async (locale: Locale) => {
     const own = direct.get(category.id) || 0
     const count = own + children.reduce((sum, child) => sum + child.count, 0)
     if (!count) continue
-    const cover = category.imageUrl || articles.find((article) => categorySlugs(article).has(category.slug as string) || children.some((child) => categorySlugs(article).has(child.slug)))?.coverUrl || ''
-    visible.push({ ...toPublic(category, count, children), imageUrl: cover })
+    visible.push({
+      ...toPublic(category, count, children),
+      imageUrl: categoryImageFor(category.slug as string, category.name as string, category.imageUrl || ''),
+    })
   }
   visible.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, locale))
-  return visible
+  return assignUniqueCategoryImages(visible)
 })
 
 export const findArticleCategory = cache(async (locale: Locale, slug: string) => {
@@ -237,7 +240,7 @@ export const findArticleCategory = cache(async (locale: Locale, slug: string) =>
       summary: plain(child.summary),
       description: plain(child.description),
       longTitle: plain(child.longTitle),
-      imageUrl: child.imageUrl || '',
+      imageUrl: categoryImageFor(child.slug, child.name, child.imageUrl || ''),
       metaTitle: plain(child.metaTitle),
       metaDescription: plain(child.metaDescription),
       count,
@@ -256,7 +259,7 @@ export const findArticleCategory = cache(async (locale: Locale, slug: string) =>
       summary: plain(category.summary),
       description: plain(category.description),
       longTitle: plain(category.longTitle),
-      imageUrl: category.imageUrl || posts[0]?.coverUrl || '',
+      imageUrl: categoryImageFor(category.slug as string, category.name as string, category.imageUrl || ''),
       metaTitle: plain(category.metaTitle),
       metaDescription: plain(category.metaDescription),
       count: posts.length,

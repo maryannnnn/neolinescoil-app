@@ -155,7 +155,7 @@ export async function listCategoryPaths() {
         for (const category of categories) {
           if (!category || typeof category !== 'object' || !('slug' in category)) continue
           const slug = String(category.slug || '')
-          if (!slug) continue
+          if (!slug || slug === 'uncategorized' || slug === 'uncategorized-he' || slug === 'main-page') continue
           const path = locale === 'en' ? `/category/${slug}/` : `/${locale}/category/${slug}/`
           if (seen.has(path)) continue
           seen.add(path)
@@ -186,7 +186,9 @@ export async function listAllContentPaths() {
       select: { path: true, updatedAt: true },
     })
     for (const doc of result.docs) {
-      if (typeof doc.path === 'string') paths.push({ path: doc.path, updatedAt: doc.updatedAt })
+      if (typeof doc.path === 'string' && !doc.path.includes('__trashed')) {
+        paths.push({ path: doc.path, updatedAt: doc.updatedAt })
+      }
     }
   }
   return paths

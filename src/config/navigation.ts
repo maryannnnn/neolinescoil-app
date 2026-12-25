@@ -187,17 +187,6 @@ const en: TopNavItem[] = [
           L("Careers", "/company/careers/")
         ],
       },
-      {
-        heading: L("Pricing Guide"),
-        items: [
-          L("SEO Pricing", "/pricing-guide/seo-pricing/"),
-          L("PPC Pricing", "/pricing-guide/ppc-pricing/"),
-          L("Content Marketing Pricing", "/pricing-guide/content-marketing-pricing/"),
-          L("Web Dev Pricing", "/pricing-guide/web-dev-pricing/"),
-          L("eCommerce Marketing Pricing", "/pricing-guide/ecommerce-marketing-pricing/"),
-          L("Social Marketing Pricing", "/pricing-guide/social-marketing-pricing/")
-        ],
-      },
     ],
   },
   {
@@ -347,12 +336,6 @@ const ru: TopNavItem[] = [
           L("Карьера", "/ru/company/ru-careers/")
         ],
       },
-      {
-        heading: L("Pricing Guide"),
-        items: [
-
-        ],
-      },
     ],
   },
   {
@@ -472,12 +455,6 @@ const he: TopNavItem[] = [
     id: "about",
     label: "חברה",
     columns: [
-      {
-        heading: L("Pricing Guide"),
-        items: [
-
-        ],
-      },
       {
         heading: L("Testimonials", "/company/testimonials/"),
         items: [

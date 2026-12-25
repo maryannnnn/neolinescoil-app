@@ -24,10 +24,12 @@ export function navFromCms(doc: CmsNav | null | undefined): TopNavItem[] {
   if (!doc?.items?.length) return []
   return doc.items.map((item) => {
     const columns: NavColumn[] | undefined = item.columns?.length
-      ? item.columns.map((col) => ({
-          heading: link(col.heading),
-          items: (col.items || []).map((entry) => link(entry)),
-        }))
+      ? item.columns
+          .filter((col) => !/pricing|прайс|price|מחיר/i.test(col.heading?.label || ''))
+          .map((col) => ({
+            heading: link(col.heading),
+            items: (col.items || []).map((entry) => link(entry)),
+          }))
       : undefined
     const groups = item.groups?.length
       ? item.groups.map((group) => ({

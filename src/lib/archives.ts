@@ -17,6 +17,7 @@ type Listed = {
   summary?: string | null
   coverUrl?: string | null
   categories?: unknown
+  collection?: CmsCollection
 }
 
 function safeDecode(value: string) {
@@ -91,7 +92,7 @@ function fitsLocale(locale: Locale, title: string, path: string) {
 
 function toItem(locale: Locale, doc: Listed, exclude: string): ArchiveItem | null {
   const path = typeof doc.path === 'string' ? normalizePublicPath(doc.path) : ''
-  if (!path || path === exclude) return null
+  if (!path || path === exclude || path.includes('__trashed')) return null
   const title = (doc.title || '').trim()
   if (!title || !fitsLocale(locale, title, path)) return null
   return {
@@ -100,6 +101,7 @@ function toItem(locale: Locale, doc: Listed, exclude: string): ArchiveItem | nul
     summary: plain(doc.excerpt || doc.summary).slice(0, 220),
     coverUrl: doc.coverUrl || undefined,
     categories: displayCategories(readCategories(doc.categories), 4),
+    collection: doc.collection,
   }
 }
 
@@ -114,7 +116,7 @@ async function findListed(locale: Locale, where: Where) {
       depth: 1,
       sort: 'title',
     })
-    docs.push(...(result.docs as Listed[]))
+    docs.push(...(result.docs as Listed[]).map((doc) => ({ ...doc, collection })))
   }
   return docs
 }
@@ -184,7 +186,10 @@ export const loadArchive = cache(async (locale: Locale, stem: string) => {
   })
   const named = categories.docs.find((doc) => typeof doc.name === 'string' && doc.name.trim())
   const name = (named?.name as string | undefined) || safeDecode(last).replace(/[-_]+/g, ' ')
-  const kind = items.some((item) => item.path.includes('/case-studies/')) ? 'cases' : 'media'
+  const kind =
+    items.some((item) => item.collection === 'cases' || item.path.includes('/case-studies/'))
+      ? 'cases'
+      : 'media'
   const copy = categoryCopy(locale, name, kind)
   return {
     title: copy.h1,

@@ -104,27 +104,22 @@ export async function ArticleCatalog({
       {categories.length ? (
         <div className="pt-4">
           <h2 className="text-2xl font-bold tracking-tight text-white">{text.categories}</h2>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={localHref(locale, `/category/${category.slug}`)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F19] transition hover:-translate-y-1 hover:border-emerald-400/40"
+                className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0B0F19] transition hover:-translate-y-0.5 hover:border-emerald-400/40"
               >
                 {category.imageUrl ? (
-                  <img src={category.imageUrl} alt={category.name} className="aspect-[16/10] w-full object-cover" />
+                  <img src={category.imageUrl} alt={category.name} className="aspect-[16/9] w-full object-cover" />
                 ) : (
-                  <div className="aspect-[16/10] w-full bg-[radial-gradient(circle_at_top,rgba(52,211,153,0.18),transparent_55%),rgba(255,255,255,0.03)]" />
+                  <div className="aspect-[16/9] w-full bg-[radial-gradient(circle_at_top,rgba(52,211,153,0.18),transparent_55%),rgba(255,255,255,0.03)]" />
                 )}
-                <span className="flex flex-1 flex-col p-5">
-                  <span className="text-lg font-semibold text-white group-hover:text-emerald-300">{category.name}</span>
-                  {category.summary ? <span className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{category.summary}</span> : null}
-                  <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-300">{text.count(category.count)}</span>
-                  {category.children.length ? (
-                    <span className="mt-3 text-sm leading-6 text-slate-400">
-                      {category.children.map((child) => child.name).join(' · ')}
-                    </span>
-                  ) : null}
+                <span className="flex flex-1 flex-col p-3">
+                  <span className="text-sm font-semibold leading-snug text-white group-hover:text-emerald-300">{category.name}</span>
+                  {category.summary ? <span className="mt-2 line-clamp-2 text-xs leading-5 text-slate-400">{category.summary}</span> : null}
+                  <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">{text.count(category.count)}</span>
                 </span>
               </Link>
             ))}

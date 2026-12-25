@@ -10,7 +10,7 @@ import type { ArchiveItem } from '@/lib/archives'
 import { extractH1, sanitizeWpHtml } from '@/lib/sanitize-html'
 import type { Locale } from '@/i18n/config'
 import { categoryHref, displayCategories, readCategories } from '@/lib/category-public'
-import { isJeepPartRuCase } from '@/lib/jeepart-ai-visibility'
+import { isJeepPartCase } from '@/lib/jeepart-ai-visibility'
 
 type Doc = {
   title?: string | null
@@ -151,7 +151,7 @@ export function CmsDocument({
         <CmsHtml html={article.after} className="cms-content max-w-none text-slate-200" />
       ) : null}
       {offers ? <OfferBand locale={locale} kind="task" pageTitle={h1} /> : null}
-      {isJeepPartRuCase(locale, doc.path) ? <AiVisibilityAlbums /> : null}
+      {isJeepPartCase(locale, doc.path) ? <AiVisibilityAlbums locale={locale} /> : null}
       <FaqComments
         faqTitle={doc.faqTitle}
         faqHtml={doc.faqHtml}

@@ -58,13 +58,18 @@ export function middleware(request: NextRequest) {
     return remember(NextResponse.next(), first)
   }
 
-  const locale = preferredLocale(request)
   const url = request.nextUrl.clone()
-  url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`
-  if (locale === defaultLocale) {
-    return remember(NextResponse.rewrite(url), locale)
+  if (pathname === '/') {
+    const locale = preferredLocale(request)
+    url.pathname = `/${locale}`
+    if (locale === defaultLocale) {
+      return remember(NextResponse.rewrite(url), locale)
+    }
+    return remember(NextResponse.redirect(url, 307), locale)
   }
-  return remember(NextResponse.redirect(url, 307), locale)
+
+  url.pathname = `/${defaultLocale}${pathname}`
+  return remember(NextResponse.rewrite(url), defaultLocale)
 }
 
 export const config = {

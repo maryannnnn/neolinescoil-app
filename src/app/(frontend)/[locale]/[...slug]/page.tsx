@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound, permanentRedirect, redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { ArticleCatalog } from '@/components/site/ArticleCatalog'
 import { CmsDocument } from '@/components/site/CmsDocument'
@@ -8,6 +8,7 @@ import { isLocale, type Locale } from '@/i18n/config'
 import { archiveKicker, categoryStem, isCardListing, loadArchive, listUnder, sectionLabel } from '@/lib/archives'
 import { findArticleCategory, isMediaCatalog, type ArticleFilters } from '@/lib/article-catalog'
 import { findContentByPath, findRedirect, normalizePublicPath, requestPath } from '@/lib/cms'
+import { legacyRedirect } from '@/lib/legacy-redirects'
 import { DocSchema } from '@/components/site/DocSchema'
 import { yoastPlain } from '@/lib/sanitize-html'
 import Link from 'next/link'
@@ -109,16 +110,21 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
   const filters = catalogFilters(search)
   if (!isLocale(locale)) notFound()
   const path = requestPath(locale, slug)
-  if (normalizePublicPath(path) === '/contact-us/') redirect('/company/contact/')
+  const legacy = legacyRedirect(path)
+  if (legacy) permanentRedirect(legacy)
   const found = await findContentByPath(locale, path).catch(() => null)
   if (!found) {
-    const target = await findRedirect(path).catch(() => null)
+    const target = (await findRedirect(path).catch(() => null)) || legacyRedirect(path)
     if (target && target !== path) permanentRedirect(target)
   }
   if (found) {
     const related = await listUnder(locale, String(found.doc.path || path)).catch(() => [])
     const catalog = isCardListing(path) && related.length > 0
-    const offers = found.collection === 'articles' || found.collection === 'cases'
+    const offers =
+      found.collection === 'articles' ||
+      found.collection === 'cases' ||
+      found.collection === 'services' ||
+      isOfferPage(String(found.doc.path || path))
     return (
       <>
         <DocSchema locale={locale} collection={found.collection} doc={found.doc} />
@@ -175,8 +181,6 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
       archive.items.push(post)
     }
   }
-  const caseArchive = archive.kind === 'cases' || archive.items.some((item) => item.path.includes('/case-studies/'))
-  if (articleCategory && !articleCategory.posts.length && !caseArchive) notFound()
   if (!archive.items.length) notFound()
   const totalPages = Math.max(1, Math.ceil(archive.items.length / 18) || 1)
   if (page > totalPages) notFound()
@@ -273,6 +277,18 @@ function categoryParagraphs(text: string) {
   return [0, 1, 2]
     .map((index) => sentences.slice(index * size, index * size + size).join(' '))
     .filter(Boolean)
+}
+
+function isOfferPage(path: string) {
+  const normalized = path.endsWith('/') ? path : `${path}/`
+  return (
+    normalized === '/company/about/' ||
+    normalized === '/company/contact/' ||
+    normalized === '/ru/company/ru-about/' ||
+    normalized === '/ru/company/contact-ru/' ||
+    normalized === '/he/company/he-about/' ||
+    normalized === '/he/company/contact-he/'
+  )
 }
 
 function isHubListing(path: string) {

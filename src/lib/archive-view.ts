@@ -10,6 +10,7 @@ export type ArchiveItem = {
   publishedAt?: string
   tags?: PublicCategory[]
   publicationType?: string
+  collection?: string
 }
 
 export const ARCHIVE_PAGE_SIZE = 18

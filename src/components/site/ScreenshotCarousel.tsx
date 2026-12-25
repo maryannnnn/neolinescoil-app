@@ -4,13 +4,43 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 
+const LABELS = {
+  ru: {
+    open: (label: string, index: number) => `${label}: открыть изображение ${index}`,
+    shot: (label: string, index: number) => `${label}, скриншот ${index}`,
+    prev: 'Предыдущий скриншот',
+    next: 'Следующий скриншот',
+    close: 'Закрыть',
+    fullscreen: 'На весь экран',
+  },
+  en: {
+    open: (label: string, index: number) => `${label}: open image ${index}`,
+    shot: (label: string, index: number) => `${label}, screenshot ${index}`,
+    prev: 'Previous screenshot',
+    next: 'Next screenshot',
+    close: 'Close',
+    fullscreen: 'Full screen',
+  },
+  he: {
+    open: (label: string, index: number) => `${label}: לפתוח תמונה ${index}`,
+    shot: (label: string, index: number) => `${label}, צילום מסך ${index}`,
+    prev: 'צילום המסך הקודם',
+    next: 'צילום המסך הבא',
+    close: 'סגור',
+    fullscreen: 'מסך מלא',
+  },
+} as const
+
 export function ScreenshotCarousel({
   urls,
   label,
+  locale = 'ru',
 }: {
   urls: string[]
   label: string
+  locale?: 'ru' | 'en' | 'he'
 }) {
+  const copy = LABELS[locale]
   const scrollerRef = useRef<HTMLDivElement>(null)
   const lightboxRef = useRef<HTMLDivElement>(null)
   const touchStartX = useRef<number | null>(null)
@@ -94,9 +124,9 @@ export function ScreenshotCarousel({
                 setOpen(true)
               }}
               className="w-full shrink-0 snap-center"
-              aria-label={`${label}: открыть изображение ${slideIndex + 1}`}
+              aria-label={copy.open(label, slideIndex + 1)}
             >
-              <img src={url} alt={`${label}, скриншот ${slideIndex + 1}`} className="max-h-[70vh] w-full object-contain" />
+              <img src={url} alt={copy.shot(label, slideIndex + 1)} className="max-h-[70vh] w-full object-contain" />
             </button>
           ))}
         </div>
@@ -104,7 +134,7 @@ export function ScreenshotCarousel({
           type="button"
           onClick={() => goTo(index - 1)}
           className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2 text-white"
-          aria-label="Предыдущий скриншот"
+          aria-label={copy.prev}
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
@@ -112,7 +142,7 @@ export function ScreenshotCarousel({
           type="button"
           onClick={() => goTo(index + 1)}
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2 text-white"
-          aria-label="Следующий скриншот"
+          aria-label={copy.next}
         >
           <ChevronRight className="h-6 w-6" />
         </button>
@@ -142,12 +172,12 @@ export function ScreenshotCarousel({
               }}
             >
               <div className="relative flex h-full w-full max-w-6xl flex-col items-center justify-center" onClick={(event) => event.stopPropagation()} dir="ltr">
-                <img src={urls[index]} alt={`${label}, скриншот ${index + 1}`} className="max-h-[86vh] w-full object-contain" />
+                <img src={urls[index]} alt={copy.shot(label, index + 1)} className="max-h-[86vh] w-full object-contain" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white"
-                  aria-label="Закрыть"
+                  aria-label={copy.close}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -155,7 +185,7 @@ export function ScreenshotCarousel({
                   type="button"
                   onClick={() => void enterFullscreen()}
                   className="absolute right-14 top-3 rounded-full bg-black/60 p-2 text-white"
-                  aria-label="На весь экран"
+                  aria-label={copy.fullscreen}
                 >
                   <Maximize2 className="h-5 w-5" />
                 </button>
@@ -163,7 +193,7 @@ export function ScreenshotCarousel({
                   type="button"
                   onClick={() => goTo(index - 1)}
                   className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white"
-                  aria-label="Предыдущий скриншот"
+                  aria-label={copy.prev}
                 >
                   <ChevronLeft className="h-6 w-6" />
                 </button>
@@ -171,7 +201,7 @@ export function ScreenshotCarousel({
                   type="button"
                   onClick={() => goTo(index + 1)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white"
-                  aria-label="Следующий скриншот"
+                  aria-label={copy.next}
                 >
                   <ChevronRight className="h-6 w-6" />
                 </button>
