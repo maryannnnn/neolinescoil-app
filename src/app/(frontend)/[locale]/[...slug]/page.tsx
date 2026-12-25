@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
+import { ArticleCatalog } from '@/components/site/ArticleCatalog'
 import { CmsDocument } from '@/components/site/CmsDocument'
 import { ContentIndex } from '@/components/site/ContentIndex'
 import { isLocale, type Locale } from '@/i18n/config'
 import { archiveKicker, categoryStem, isCardListing, loadArchive, listUnder, sectionLabel } from '@/lib/archives'
+import { findArticleCategory, isMediaCatalog, type ArticleFilters } from '@/lib/article-catalog'
 import { findContentByPath, findRedirect, normalizePublicPath, requestPath } from '@/lib/cms'
 import { DocSchema } from '@/components/site/DocSchema'
 import { yoastPlain } from '@/lib/sanitize-html'
+import Link from 'next/link'
 
 const KICKER: Record<string, Record<Locale, string>> = {
   services: { en: 'Services', ru: 'Услуги', he: 'שירותים' },
@@ -18,7 +21,17 @@ const KICKER: Record<string, Record<Locale, string>> = {
 
 type Props = {
   params: Promise<{ locale: string; slug: string[] }>
-  searchParams: Promise<{ page?: string }>
+  searchParams: Promise<{ page?: string; category?: string; sub?: string; tag?: string; type?: string }>
+}
+
+function catalogFilters(search: { page?: string; category?: string; sub?: string; tag?: string; type?: string }): ArticleFilters {
+  return {
+    category: search.category || undefined,
+    sub: search.sub || undefined,
+    tag: search.tag || undefined,
+    type: search.type || undefined,
+    page: pageNumber(search.page),
+  }
 }
 
 function pageNumber(value?: string) {
@@ -26,8 +39,9 @@ function pageNumber(value?: string) {
   return Number.isFinite(page) && page > 0 ? page : 1
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, slug } = await params
+  const search = await searchParams
   if (!isLocale(locale)) return {}
   const path = requestPath(locale, slug)
   if (normalizePublicPath(path) === '/contact-us/') {
@@ -47,12 +61,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!stem) return {}
     const archive = await loadArchive(locale, stem).catch(() => null)
     if (!archive) return {}
+    const articleCategory = path.includes('/category/') ? await findArticleCategory(locale, stem.split('/').filter(Boolean).pop() || '').catch(() => null) : null
+    const title = articleCategory?.category.metaTitle || archive.metaTitle
+    const description = articleCategory?.category.metaDescription || archive.metaDescription
+    const empty = articleCategory ? articleCategory.posts.length === 0 : archive.items.length === 0
+    const page = pageNumber(search.page)
+    const canonical = page > 1 ? `${path}?page=${page}` : path
     return {
-      title: archive.metaTitle,
-      description: archive.metaDescription,
-      alternates: { canonical: path },
-      openGraph: { title: archive.metaTitle, description: archive.metaDescription, type: 'website' },
-      robots: { index: true, follow: true },
+      title,
+      description,
+      alternates: { canonical },
+      openGraph: {
+        title,
+        description,
+        type: 'website',
+        images: articleCategory?.category.imageUrl ? [articleCategory.category.imageUrl] : undefined,
+      },
+      robots: empty ? { index: false, follow: true } : { index: true, follow: true },
     }
   }
   const seo = found.doc.seo
@@ -79,7 +104,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CmsCatchAllPage({ params, searchParams }: Props) {
   const { locale, slug } = await params
-  const page = pageNumber((await searchParams).page)
+  const search = await searchParams
+  const page = pageNumber(search.page)
+  const filters = catalogFilters(search)
   if (!isLocale(locale)) notFound()
   const path = requestPath(locale, slug)
   if (normalizePublicPath(path) === '/contact-us/') redirect('/company/contact/')
@@ -104,9 +131,12 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
               : KICKER[found.collection][locale]
           }
           offers={offers}
+          topics={found.collection === 'articles'}
           related={!catalog && related.length ? { title: sectionLabel(locale), items: related, path, page } : undefined}
         />
-        {catalog ? (
+        {isMediaCatalog(path) ? (
+          <ArticleCatalog locale={locale} path={path} filters={filters} />
+        ) : catalog ? (
           <ContentIndex
             locale={locale}
             title={sectionLabel(locale)}
@@ -122,10 +152,39 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
   }
   const stem = categoryStem(locale, path)
   if (!stem) notFound()
+  if (isMediaCatalog(path)) {
+    return (
+      <>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">{archiveKicker(locale, 'media')}</h1>
+        </div>
+        <ArticleCatalog locale={locale} path={path} filters={filters} />
+      </>
+    )
+  }
   const archive = await loadArchive(locale, stem).catch(() => null)
   if (!archive) notFound()
+  const articleCategory = path.includes('/category/')
+    ? await findArticleCategory(locale, stem.split('/').filter(Boolean).pop() || '').catch(() => null)
+    : null
+  if (articleCategory?.posts.length) {
+    const seen = new Set(archive.items.map((item) => item.path))
+    for (const post of articleCategory.posts) {
+      if (seen.has(post.path)) continue
+      seen.add(post.path)
+      archive.items.push(post)
+    }
+  }
+  const caseArchive = archive.kind === 'cases' || archive.items.some((item) => item.path.includes('/case-studies/'))
+  if (articleCategory && !articleCategory.posts.length && !caseArchive) notFound()
+  if (!archive.items.length) notFound()
+  const totalPages = Math.max(1, Math.ceil(archive.items.length / 18) || 1)
+  if (page > totalPages) notFound()
   const hub = isHubListing(path) ? hubMode(path) : undefined
-  const heading = hub ? archiveKicker(locale, hub === 'areas' ? 'case-studies' : 'media') : archive.title
+  const heading = hub
+    ? archiveKicker(locale, hub === 'areas' ? 'case-studies' : 'media')
+    : articleCategory?.category.longTitle || archive.title
+  const summary = articleCategory?.category.summary || archive.summary
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://neolines.co.il'
   const listed = archive.items.slice(0, 12).map((item, index) => ({
     '@type': 'ListItem',
@@ -137,25 +196,83 @@ export default async function CmsCatchAllPage({ params, searchParams }: Props) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: heading,
-    description: archive.summary,
+    description: articleCategory?.category.description || articleCategory?.category.metaDescription || summary,
     url: `${site}${path}`,
     mainEntity: { '@type': 'ItemList', itemListElement: listed },
   }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {!hub && path.includes('/category/') ? (
+        <nav className="relative z-10 mx-auto max-w-7xl px-4 pt-10 text-sm text-slate-400 sm:px-6 lg:px-8" aria-label="Breadcrumb">
+          <Link href={`/${locale}`} className="hover:text-white">Neolines</Link>
+          <span className="px-2">/</span>
+          <Link href={`/${locale}/media`} className="hover:text-white">
+            {archiveKicker(locale, 'media')}
+          </Link>
+          {articleCategory?.parent ? (
+            <>
+              <span className="px-2">/</span>
+              <Link href={articleCategory.parent.href} className="hover:text-white">{articleCategory.parent.name}</Link>
+            </>
+          ) : null}
+          <span className="px-2">/</span>
+          <span className="text-slate-200">{articleCategory?.category.name || heading}</span>
+        </nav>
+      ) : null}
+      {!hub && articleCategory?.category.imageUrl ? (
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+          <img src={articleCategory.category.imageUrl} alt={articleCategory.category.name} className="max-h-72 w-full rounded-2xl object-cover" />
+        </div>
+      ) : null}
+      {!hub && articleCategory?.category.children.length ? (
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pt-6 sm:px-6 lg:px-8">
+          {articleCategory.category.children.map((child) => (
+            <Link
+              key={child.slug}
+              href={`/${locale}/category/${child.slug}`}
+              className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200"
+            >
+              {child.name}
+            </Link>
+          ))}
+        </div>
+      ) : null}
       <ContentIndex
         locale={locale}
         kicker={hub ? undefined : archiveKicker(locale, archive.kind === 'cases' ? 'case-studies' : 'media')}
         title={heading}
-        summary={hub ? undefined : archive.summary}
+        summary={hub ? undefined : summary}
         items={archive.items}
         path={path}
         page={page}
         filterMode={hub}
       />
+      {!hub && articleCategory?.category.description ? (
+        <section className="relative z-10 mx-auto max-w-3xl px-4 pb-20 sm:px-6 lg:px-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">
+            {locale === 'ru' ? 'О рубрике' : locale === 'he' ? 'על המדור' : 'About this category'}
+          </p>
+          <div className="mt-4 space-y-4 text-base leading-8 text-slate-300">
+            {categoryParagraphs(articleCategory.category.description).map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </>
   )
+}
+
+function categoryParagraphs(text: string) {
+  const blocks = text.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean)
+  if (blocks.length > 1) return blocks
+  const sentences = text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+/).filter(Boolean)
+  if (sentences.length < 3) return [text.trim()]
+  const size = Math.ceil(sentences.length / 3)
+  return [0, 1, 2]
+    .map((index) => sentences.slice(index * size, index * size + size).join(' '))
+    .filter(Boolean)
 }
 
 function isHubListing(path: string) {

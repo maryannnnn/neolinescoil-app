@@ -120,6 +120,11 @@ export function CardGrid({ locale, items }: { locale: Locale; items: ArchiveItem
               ) : null}
               <span className="mt-2 block text-lg font-semibold leading-snug text-white group-hover:text-emerald-300">{item.title}</span>
               {item.summary ? <span className="mt-3 line-clamp-3 text-sm font-normal leading-6 text-slate-400">{item.summary}</span> : null}
+              {item.publishedAt ? (
+                <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                  {new Date(item.publishedAt).toLocaleDateString(locale === 'he' ? 'he-IL' : locale === 'ru' ? 'ru-RU' : 'en-GB')}
+                </span>
+              ) : null}
             </span>
           </Link>
         )

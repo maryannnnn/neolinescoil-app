@@ -74,6 +74,7 @@ export interface Config {
     cases: Case;
     articles: Article;
     categories: Category;
+    tags: Tag;
     'navigation-menus': NavigationMenu;
     redirects: Redirect;
     leads: Lead;
@@ -91,6 +92,7 @@ export interface Config {
     cases: CasesSelect<false> | CasesSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     'navigation-menus': NavigationMenusSelect<false> | NavigationMenusSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
@@ -254,6 +256,8 @@ export interface Page {
   createdAt: string;
 }
 /**
+ * Article categories are managed separately for each language. Empty categories stay in the CMS and stay hidden on the site until a published article uses them.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
@@ -264,7 +268,28 @@ export interface Category {
   name: string;
   slug: string;
   kind: 'article' | 'service' | 'project' | 'page';
+  /**
+   * Leave empty for a main category. Choose a main category to make this a subcategory. A third level is not used.
+   */
   parent?: (number | null) | Category;
+  /**
+   * Used as the category page H1 when filled. Otherwise the category name is used.
+   */
+  longTitle?: string | null;
+  /**
+   * Short description for the category card and the top of the category page. Fill this when the category receives its first published article.
+   */
+  summary?: string | null;
+  /**
+   * Full description shown on the category page. Leave empty to hide the block.
+   */
+  description?: string | null;
+  /**
+   * Category image URL, for example /media/wp/2024/01/photo.jpg.
+   */
+  imageUrl?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -453,7 +478,18 @@ export interface Article {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Optional publication type for the article catalog filters.
+   */
+  publicationType?: ('article' | 'news' | 'research' | 'guide') | null;
+  /**
+   * Main categories and subcategories. Existing links stay selected when the article is edited.
+   */
   categories?: (number | Category)[] | null;
+  /**
+   * Optional tags. Tags do not replace categories.
+   */
+  tags?: (number | Tag)[] | null;
   faqTitle?: string | null;
   /**
    * Original question-and-answer block from WordPress.
@@ -483,6 +519,20 @@ export interface Article {
      */
     robots?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Additional labels for articles. Tags do not replace categories.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  locale: 'en' | 'ru' | 'he';
+  name: string;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -612,6 +662,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categories';
         value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'navigation-menus';
@@ -894,7 +948,9 @@ export interface ArticlesSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  publicationType?: T;
   categories?: T;
+  tags?: T;
   faqTitle?: T;
   faqHtml?: T;
   commentsTitle?: T;
@@ -931,6 +987,23 @@ export interface CategoriesSelect<T extends boolean = true> {
   slug?: T;
   kind?: T;
   parent?: T;
+  longTitle?: T;
+  summary?: T;
+  description?: T;
+  imageUrl?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  locale?: T;
+  name?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }

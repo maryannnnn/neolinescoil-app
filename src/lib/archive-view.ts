@@ -7,6 +7,9 @@ export type ArchiveItem = {
   summary: string
   coverUrl?: string
   categories?: PublicCategory[]
+  publishedAt?: string
+  tags?: PublicCategory[]
+  publicationType?: string
 }
 
 export const ARCHIVE_PAGE_SIZE = 18

@@ -9,6 +9,7 @@ import sharp from 'sharp'
 import { Articles } from './collections/Articles'
 import { Cases } from './collections/Cases'
 import { Categories } from './collections/Categories'
+import { Tags } from './collections/Tags'
 import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { NavigationMenus } from './collections/NavigationMenus'
@@ -44,6 +45,7 @@ export default buildConfig({
     Cases,
     Articles,
     Categories,
+    Tags,
     NavigationMenus,
     Redirects,
     Leads,

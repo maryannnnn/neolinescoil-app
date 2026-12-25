@@ -166,6 +166,12 @@ export async function listCategoryPaths() {
       page += 1
     }
   }
+  const { listVisibleArticleCategoryPaths } = await import('@/lib/article-catalog')
+  for (const entry of await listVisibleArticleCategoryPaths()) {
+    if (seen.has(entry.path)) continue
+    seen.add(entry.path)
+    paths.push(entry)
+  }
   return paths
 }
 

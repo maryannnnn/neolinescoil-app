@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { AiVisibilityAlbums } from '@/components/site/AiVisibilityAlbums'
 import { CmsHtml } from '@/components/site/CmsHtml'
 import { PhotoAlbum } from '@/components/site/PhotoAlbum'
 import { ContentIndex } from '@/components/site/ContentIndex'
@@ -9,6 +10,7 @@ import type { ArchiveItem } from '@/lib/archives'
 import { extractH1, sanitizeWpHtml } from '@/lib/sanitize-html'
 import type { Locale } from '@/i18n/config'
 import { categoryHref, displayCategories, readCategories } from '@/lib/category-public'
+import { isJeepPartRuCase } from '@/lib/jeepart-ai-visibility'
 
 type Doc = {
   title?: string | null
@@ -58,17 +60,20 @@ export function CmsDocument({
   doc,
   kicker,
   offers = false,
+  topics = false,
   related,
 }: {
   locale: Locale
   doc: Doc
   kicker: string
   offers?: boolean
+  topics?: boolean
   related?: { title: string; items: ArchiveItem[]; path?: string; page?: number }
 }) {
   const html = doc.bodyHtml || ''
   const h1 = doc.seo?.h1 || extractH1(html, doc.title || '')
-  const categories = offers ? displayCategories(readCategories(doc.categories)) : []
+  const categories = offers ? displayCategories(readCategories(doc.categories), topics ? 5 : 8) : []
+  const topicLabel = { en: 'Topics', ru: 'Темы', he: 'נושאים' }[locale]
   const intro = sanitizeWpHtml(doc.excerpt || doc.summary || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
   const article = offers ? splitArticleHtml(html) : { before: html, after: '' }
   const album = albumImages(doc.albumUrls)
@@ -80,17 +85,38 @@ export function CmsDocument({
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">{kicker}</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
       {categories.length ? (
-        <div className="mt-6 flex flex-wrap gap-2">
-          {categories.map((category) => (
-            <Link
-              key={category.slug}
-              href={categoryHref(locale, category.slug)}
-              className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/50 hover:text-white"
-            >
-              {category.name}
-            </Link>
-          ))}
-        </div>
+        topics ? (
+          <nav className="mt-6" aria-label={topicLabel}>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-400">{topicLabel}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {categories.map((category, index) => (
+                <Link
+                  key={category.slug}
+                  href={`/${locale}/category/${category.slug}`}
+                  className={
+                    index === 0
+                      ? 'rounded-full bg-emerald-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 shadow-sm transition hover:bg-emerald-300'
+                      : 'rounded-full border border-current/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/60 hover:text-white'
+                  }
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        ) : (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <Link
+                key={category.slug}
+                href={categoryHref(locale, category.slug)}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/50 hover:text-white"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+        )
       ) : null}
       {doc.coverUrl ? (
         <img src={doc.coverUrl} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />
@@ -125,6 +151,7 @@ export function CmsDocument({
         <CmsHtml html={article.after} className="cms-content max-w-none text-slate-200" />
       ) : null}
       {offers ? <OfferBand locale={locale} kind="task" pageTitle={h1} /> : null}
+      {isJeepPartRuCase(locale, doc.path) ? <AiVisibilityAlbums /> : null}
       <FaqComments
         faqTitle={doc.faqTitle}
         faqHtml={doc.faqHtml}
